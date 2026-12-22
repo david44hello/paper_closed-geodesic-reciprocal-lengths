@@ -28,8 +28,9 @@ Lean 4 source: https://github.com/david44hello/paper_closed-geodesic-reciprocal-
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths/tree/main/timestamps/v1/TIMESTAMP_PROOF.md) | RFC 3161 (DigiCert): `2026-12-20 10:42:23 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980916** (`2026-12-20 11:30:40 UTC`)
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths/tree/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths/tree/main/timestamps/v2/SHA256SUMS.txt) (169 files: PDF, TeX source, source archive, supplemental files) | RFC 3161 (DigiCert): `2026-12-22 13:31:30 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-22 13:31 UTC`)
 
-The tag-time `SHA256SUMS` manifest certified by each proof is preserved verbatim at its release tag.
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
 *Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
 <!-- TIMESTAMP_PROOFS_END -->
