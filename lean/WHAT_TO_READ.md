@@ -9,6 +9,7 @@ This guide says what is proved in this folder, what is assumed, where the Lean t
 1. It does not prove its inputs. The theorem takes printed results of others and textbook facts as hypotheses. Several of them are also argued in the paper itself. The table in Section 3.1 marks these with "yes" in the column "Also argued"; Section 3.3 says where the paper gives a textbook fact a sentence of its own.
 2. Two inputs come from an earlier paper of the same author (Section 3.2).
 3. Proposition 2.1 is not formalized in full. Lean has 3(n − 1) where the paper has n, in the bound for the index of a geodesic that is traversed twice as often. Lean also has the degrees I to I + 2n − 1 for the local groups, where the paper has I to I + ν with the nullity ν. Theorem 1.1 does not need more (Section 4).
+4. Corollary 1.2 and Remark 3.4 are not formalized (Section 4).
 
 For the two-sphere and for three-manifolds with infinite fundamental group the published inputs are lower bounds for the counting function P(L) itself, and Theorem 1.1 is a short consequence, as in the paper.
 
@@ -40,7 +41,7 @@ Rows 2 to 5 are for the manifolds of Theorem 1.1. Lemma 3.1 is for closed simply
 
 ## 3. The inputs
 
-"Also argued" says whether the paper gives its own argument for the same point. "Lean and the source" says how the Lean statement differs from the statement of the source, where we know of a difference.
+"Also argued" says whether the paper gives its own argument for the same point. The arguments for Proposition 2.1 are in Appendix A of the paper, the one for Lemma 3.2 in Appendix B. "Lean and the source" says how the Lean statement differs from the statement of the source, where we know of a difference.
 
 Six inputs ask for less than their source provides: `PolygonModel`, `GysinData`, `CyclicData`, `KunnethData`, `ThomData` and `GoodCover`. The source constructs a geometric object. Lean asks only for some object with the properties that the proof uses. The comments in the files describe the construction of the source and say what is not required:
 
@@ -119,20 +120,22 @@ A theorem number is given only where it was compared with the book or with a pap
 ## 4. Where Lean differs from the paper
 
 1. **Proposition 2.1 is not formalized in full.** The paper states |I(i,2m) − 2 I(i,m)| ≤ n. Lean uses the weaker bound 3(n − 1), which follows from the bound by the mean index. It is enough for Theorem 1.1, also on the three-sphere, where the paper uses the bound 3 and Lean uses 6. For the local groups Lean proves that they vanish outside the degrees I to I + 2n − 1. The paper has the smaller range I to I + ν, where ν is the nullity. The splitting at a crossing is proved for every finite group of rotations and reflections of the circle, also on the loops fixed by a rotation (`Crossing.borel_splitting` and `Crossing.borel_splitting_fixed` in `RecipLen/LoopCross/Loops.lean`). As in the paper, it stands under the assumption that the sum of the reciprocal lengths converges, which the proof of Theorem 1.1 refutes. The other parts of the proposition that the proof needs are in `RecipLen/Local.lean`, `RecipLen/Geometry/Main.lean` and `RecipLen/LoopCross/`.
-2. **Proposition 2.1 and Lemma 3.2 rest on printed theorems.** The paper gives its own arguments for these points. Lean takes the published statements in Section 3.1 of this guide and derives from them, with the other inputs of Section 3, the form that the main proof needs.
-3. **Localization in high degrees** is proved for rotations of prime order above the dimension of the polygon manifold plus one. For the group of the reversal and the half turn Lean gives no explicit degree. The paper needs only "in all high degrees".
+2. **Proposition 2.1 and Lemma 3.2 rest on printed theorems.** The paper gives its own arguments for these points in its Appendices A and B. Lean takes the published statements in Section 3.1 of this guide and derives from them, with the other inputs of Section 3, the form that the main proof needs.
+3. **Localization in high degrees** is proved for rotations of prime order above the dimension of the polygon manifold plus one. For the group of the reversal and the half turn Lean gives no explicit degree. The paper needs only that it holds in all sufficiently high degrees.
 4. **Lemma 3.1** is stated with homology in place of cohomology. The groups are finite-dimensional here, so the dimensions are the same.
-5. The remarks of the paper on earlier work and on methods are not statements in Lean.
+5. **Propositions 3.3, 4.4 and 5.3** are steps of the proof of Theorem 1.1 and are proved in Lean from the same inputs: `diverges_several_generators` in `RecipLen/Several.lean`, `proposition_4_4` in `RecipLen/OneGenerator.lean` and `three_sphere` in `RecipLen/ThreeSphere.lean`. They are not among the six statements of Section 1, which `lake comparator` checks.
+6. **Corollary 1.2 and Remark 3.4 are not in Lean.** The corollary counts the iterates too, and the paper derives it from Theorem 1.1. The remark is about metrics that are not reversible. In Lean every `FinslerMetric` is reversible by definition.
+7. The remarks of the paper on earlier work and on methods, and the conjectures and questions of its Section 7, are not statements in Lean.
 
 ## 5. Where the proof is
 
 | Part of the paper | Folder or file in `RecipLen/` |
 | --- | --- |
-| Section 2: images and lengths, tail count | `CommonImage`, `Cover`, `Counting`, `Growth` |
+| Section 2 and the beginning of Appendix A: images and lengths, tail count | `CommonImage`, `Cover`, `Counting`, `Growth` |
 | Proposition 2.1, ordinary part | `Geometry/`, `Derived/Level` |
 | Proposition 2.1 in Borel homology, crossings | `Equivariant/`, `LoopCross/` |
 | Lemma 3.1, Lemma 3.2, Section 3 | `Lemma31/`, `Geometry/Gromov`, `Section3/`, `Several` |
-| Lemma 4.1 | `Reparam`, `Fixed/`, `Cuts/`, `Free/`, `Glue`, `Based`, `FillingBound` |
+| Lemma 4.1, Appendix C | `Reparam`, `Fixed/`, `Cuts/`, `Free/`, `Glue`, `Based`, `FillingBound` |
 | Localization, Lemmas 4.2 and 4.3, Proposition 4.4 | `Equivariant/Localization`, `FixedSet/`, `Odd/`, `OddJoin`, `OneGenerator` |
 | Section 5 | `Sphere3/`, `ThreeSphere` |
 | Section 6 | `Cover/`, `Surfaces/`, `Assembly` |

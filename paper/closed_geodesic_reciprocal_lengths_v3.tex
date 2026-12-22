@@ -1,0 +1,1374 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,enumitem,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{patterns}
+\definecolor{priorfill}{HTML}{D1FAE5}
+\definecolor{priorink}{HTML}{059669}
+\definecolor{newgreen}{HTML}{15803D}
+\definecolor{opengray}{HTML}{E2E8F0}
+\definecolor{openink}{HTML}{64748B}
+\definecolor{combblue}{HTML}{1D4ED8}
+\definecolor{combamber}{HTML}{D97706}
+\definecolor{combink}{HTML}{4B5563}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Reciprocal-Length Sums of Prime Closed Geodesics Diverge on Spheres, Closed 3-Manifolds, and Related Spaces},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Open Question}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+
+\title[Reciprocal-Length Sums of Prime Closed Geodesics]{Reciprocal-Length Sums of Prime Closed Geodesics Diverge on Spheres, Closed 3-Manifolds, and Related Spaces}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53C22; Secondary 58E10, 53C60, 55P35}
+\keywords{closed geodesics, prime closed geodesics, reversible Finsler metrics, free loop space, equivariant cohomology, closed three-manifolds}
+
+\begin{document}
+
+\vspace*{-2\baselineskip}
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25447466}{December 20, 2026, 10:42 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/OMXHQ.UEZGF}{mathpreprints.org/OMXHQ.UEZGF}
+\end{center}
+\vspace{-0.5\baselineskip}
+
+\begin{abstract}
+For every smooth Riemannian or strongly convex reversible Finsler metric on a closed connected manifold of dimension at least two with finite fundamental group, we prove that the sum of the reciprocal lengths of the geometrically distinct prime closed geodesics diverges. The same holds on every closed surface and every closed three-manifold. Iterates and reversed geodesics are not counted again, and we assume no genericity, pinching or nondegeneracy. Hence for each $\epsilon>0$ the number of closed geodesic images of length at most $L$ exceeds $L/(\log L)^{1+\epsilon}$ for arbitrarily large $L$. This strengthens the recent infinitude theorems for Riemannian metrics on spheres and on simply connected manifolds, and it settles the infinitude problem for reversible Finsler metrics when the fundamental group is finite. The proof combines a positive density refinement of the Vigu\'e-Poirrier--Sullivan theorem, a comparison of length levels under prime iteration, and a reflection argument on the three-sphere.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/OMXHQ.UEZGF}{mathpreprints.org/OMXHQ.UEZGF} and \href{https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20, 10:42 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25447466}{doi:10.5281/zenodo.25447466} (latest \href{https://doi.org/10.5281/zenodo.25447465}{25447465}) \textperiodcentered{} \href{https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/OMXHQ.UEZGF/mv1/}{mv1}
+\item \textbf{2026-12-22, 13:28 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25527775}{doi:10.5281/zenodo.25527775} \textperiodcentered{} \href{https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://mathpreprints.org/OMXHQ.UEZGF/mv2/}{mv2}
+\item \textbf{2026-12-22, 21:46 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25544757}{doi:10.5281/zenodo.25544757} \textperiodcentered{} \href{https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/OMXHQ.UEZGF/mv3/}{mv3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths/tree/v3/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). All 6 checked statements (Theorem~\ref{main}, its Riemannian case, equation~\eqref{count}, the counting statement of the abstract, the existence of infinitely many prime closed geodesics, and Lemma~\ref{many}) are proved conditionally from explicit hypotheses---textbook facts and cited results, including two results from our earlier paper~\cite{Goel} and several cited results also proved in this paper---passed as theorem inputs rather than proved in Lean (no custom Lean axioms are declared). Proposition~\ref{geom} is not formalized in full: Lean has $3(n-1)$ in place of $n$ in part~(e) and degrees up to $I+2n-1$ in part~(d), which is enough for Theorem~\ref{main}. Corollary~\ref{cor:iterates} and Remark~\ref{rem:irreversible} are not formalized in Lean.}
+
+\section{Introduction}
+A classical question asks whether every closed Riemannian manifold of dimension at least two carries infinitely many geometrically distinct closed geodesics (Problem 81 in Yau's list \cite{Yau}, as quoted in \cite{Long}). The survey of Burns and Matveev begins its section on closed geodesics by asking how many there must be \cite[Section 2]{BM}. When the fundamental group is finite, there are indeed infinitely many, but the proof was completed only recently, in the preprints \cite{CDZ,Wang}. In this paper we ask how fast their number must grow. Euler proved that the sum of the reciprocals of the prime numbers diverges, and we prove the same for the lengths of the prime closed geodesics.
+
+\begin{theorem}\label{main}
+Let $N$ be a closed connected smooth manifold of dimension $n\ge 2$. Suppose that $\pi_1(N)$ is finite or that $n\le3$. For any smooth strongly convex reversible Finsler metric on $N$, in particular for any smooth Riemannian metric,
+\[
+                     \sum_{\gamma}\frac{1}{\ell(\gamma)}=\infty .
+\]
+Here $\gamma$ ranges over geometrically distinct prime closed geodesics. A prime is traversed once and geometric distinction means different images in $N$.
+\end{theorem}
+
+The new cases are the manifolds with finite fundamental group in dimension at least three (Figure~\ref{fig:map}). The other cases follow quickly from known lower bounds, and we include them for completeness.
+
+Let $P(L)$ be the number of prime closed geodesic images of length at most $L$. Then for every $\epsilon>0$,
+\begin{equation}\label{count}
+             \limsup_{L\to\infty}\frac{P(L)(\log L)^{1+\epsilon}}{L}=\infty .
+\end{equation}
+Indeed, by nonnegative summation the sum of the reciprocal lengths equals $\int_0^\infty P(t)t^{-2}\,dt$, and a finite limsup would give convergence at infinity. If some bounded length interval contains infinitely many images, both conclusions are immediate.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.62cm,y=0.86cm,
+  every node/.style={font=\footnotesize},
+  known/.style={fill=priorfill,draw=white,line width=1.2pt},
+  new/.style={fill=newgreen,draw=white,line width=1.2pt},
+  open/.style={fill=opengray,draw=white,line width=1.2pt}]
+\newcommand{\rowlabels}{%
+  \node[anchor=east,align=right] at (-0.08,2.5) {finite group,\\[-1pt] $H^*$ has one generator};
+  \node[anchor=east,align=right] at (-0.08,1.5) {finite group,\\[-1pt] $H^*$ needs several};
+  \node[anchor=east,align=right] at (-0.08,0.5) {infinite group};
+  \foreach \dimension/\position in {2/0.5,3/1.5,{$\ge 4$}/4.5}
+    \node at (\position,-0.3) {\dimension};
+  \node[anchor=east] at (-0.08,-0.3) {dimension $n$};
+  \node[text=openink] at (1,1.5) {does not occur};
+}
+\begin{scope}[yshift=4.35cm]
+  \node[anchor=west,font=\small\bfseries] at (-0.02,3.32) {(a) Previously known};
+  \fill[known] (0,2) rectangle (1,3);
+  \fill[known] (0,0) rectangle (1,1);
+  \fill[known] (1,0) rectangle (2,1);
+  \fill[open] (1,2) rectangle (7,3);
+  \fill[open] (2,1) rectangle (7,2);
+  \fill[open] (2,0) rectangle (7,1);
+  \fill[pattern=north east lines,pattern color=priorink] (2.02,0.03) rectangle (6.98,0.97);
+  \node at (0.5,2.5) {$L^2$};
+  \node at (0.5,0.5) {$L^2$};
+  \node at (1.5,0.5) {$L/\log L$};
+  \node at (4,2.5) {no growth rate known for arbitrary metrics};
+  \node at (4.5,1.5) {no growth rate known for arbitrary metrics};
+  \node[fill=opengray,inner sep=2pt] at (4.5,0.5) {known for many groups};
+  \rowlabels
+\end{scope}
+\begin{scope}
+  \node[anchor=west,font=\small\bfseries] at (-0.02,3.32) {(b) After this paper};
+  \fill[known] (0,2) rectangle (1,3);
+  \fill[known] (0,0) rectangle (1,1);
+  \fill[known] (1,0) rectangle (2,1);
+  \fill[new] (1,2) rectangle (7,3);
+  \fill[new] (2,1) rectangle (7,2);
+  \fill[open] (2,0) rectangle (7,1);
+  \fill[pattern=north east lines,pattern color=priorink] (2.02,0.03) rectangle (6.98,0.97);
+  \node at (0.5,2.5) {$L^2$};
+  \node at (0.5,0.5) {$L^2$};
+  \node at (1.5,0.5) {$L/\log L$};
+  \node[text=white] at (4,2.5) {$\boldsymbol{\sum 1/\ell(\gamma)=\infty}$ \textbf{for every metric}};
+  \node[text=white] at (4.5,1.5) {$\boldsymbol{\sum 1/\ell(\gamma)=\infty}$ \textbf{for every metric}};
+  \node[fill=opengray,inner sep=2pt] at (4.5,0.5) {known for many groups};
+  \rowlabels
+\end{scope}
+\end{tikzpicture}
+\caption{Where the sum of the reciprocal lengths is known to diverge for every Riemannian and every reversible Finsler metric. The rows distinguish closed manifolds by their fundamental group and, if it is finite, by the number of generators of the rational cohomology ring $H^*$ of the universal cover. Pale green cells were known. They show the known growth of $P(L)$ \cite{Albach,RT}, where $L^2$ means that $\liminf\log P(L)/\log L\ge2$. Dark green cells are new. Gray means open for arbitrary metrics, and hatching means that only some groups are settled. In the two rows for finite groups in~(a) it was known that every Riemannian metric has infinitely many closed geodesics.}
+\label{fig:map}
+\end{figure}
+
+Equation~\eqref{count} speaks only of a sequence of lengths. If we count iterates as well, we obtain a statement about all large lengths. Let $Q(L)$ be the number of pairs $(\gamma,m)$ of a prime closed geodesic $\gamma$ and an integer $m\ge1$ with $m\ell(\gamma)\le L$.
+
+\begin{corollary}\label{cor:iterates}
+Under the hypotheses of Theorem~\ref{main},
+\[
+ \lim_{L\to\infty}\frac{Q(L)}{L}=\infty .
+\]
+\end{corollary}
+\begin{proof}
+If infinitely many primes have length at most $L_0$, then $Q(L)=\infty$ for $L\ge L_0$. Otherwise $Q(L)=\sum_\gamma\lfloor L/\ell(\gamma)\rfloor$, and for every finite set $\Gamma_0$ of primes
+\[
+ \liminf_{L\to\infty}\frac{Q(L)}{L}\ge\sum_{\gamma\in\Gamma_0}\frac1{\ell(\gamma)} .
+\]
+By Theorem~\ref{main} the right side can be made as large as we like.
+\end{proof}
+
+Conversely, if the sum has a finite value $S$, then $Q(L)\le SL$ for all $L$, so Corollary~\ref{cor:iterates} is equivalent to Theorem~\ref{main}. For a metric with only finitely many primes, $Q(L)$ would grow linearly.
+
+The prime numbers also give a feeling for the size of the sum. If $P(L)$ grew like $L/\log L$, the sum over lengths up to $L$ would grow like $\log\log L$, whereas it would converge if $P(L)$ stayed below a constant times $L/(\log L)^{1+\epsilon}$. Theorem~\ref{main} says that closed geodesics cannot stay much rarer than the prime numbers from some length on.
+
+We make no assumption of genericity, pinching or nondegeneracy, and a degenerate geodesic has the same weight as any other. Reversibility cannot be omitted in general, since Katok constructed Finsler metrics on spheres and projective spaces that are not reversible and have only finitely many closed geodesics \cite{Katok,Ziller}. If the rational cohomology of the universal cover needs at least two generators, however, then reversibility is not needed (Remark~\ref{rem:irreversible}).
+
+\subsection{Earlier results}\label{sec:earlier}
+Suppose first that $N$ is simply connected. If its rational cohomology needs at least two generators, then the Betti numbers of the free loop space are unbounded, and there are infinitely many closed geodesics by the work of Gromoll and Meyer and of Vigu\'e-Poirrier and Sullivan \cite{GM,VPS}. For spheres and projective spaces the Betti numbers are bounded and this argument gives nothing. Bangert and Franks settled the two-sphere \cite{Bangert,Franks}. For Riemannian metrics on spheres of higher dimension the result is due to OpenAI \cite{OAI}, and Chen, Deng and Zhang proved it for compact rank-one symmetric spaces \cite{CROSS}. The remaining closed manifolds with finite fundamental group were treated by Chen, Deng and Zhang \cite{CDZ} and by Wang \cite{Wang}.
+
+For reversible Finsler metrics, De Philippis, Marini, Mazzucchelli and Suhr \cite{DMMS} proved that there are infinitely many closed geodesics on the two-sphere, and Kitamura \cite{Kit} treated spheres of dimension at least three. In \cite{Goel} we treated the closed manifolds that have a simply connected finite cover with a mod-two homology equivalence to or from a compact rank-one symmetric space, and all closed manifolds with finite fundamental group in dimensions two to seven.
+
+Lower bounds for $P(L)$ that hold for every metric were known in low dimensions. On the two-sphere, Hingston \cite{HingstonS2} proved that $P(L)$ grows at least like $L/\log L$ for Riemannian metrics, and Albach \cite{Albach} proved at least quadratic growth for all reversible Finsler metrics, in the sense that $\liminf_{L\to\infty}\log P(L)/\log L\ge2$. On closed surfaces with infinite fundamental group such bounds are classical, and on a closed three-manifold with infinite fundamental group a theorem of Rademacher and Taimanov \cite{RT} shows that $P(L)$ grows at least like $L/\log L$. In all these cases the sum diverges, and we use \cite{Albach,RT} in Section~\ref{sec:descent}.
+
+For finite fundamental group in dimension at least three, lower bounds were known only under additional assumptions on the metric, for example when all closed geodesics are nondegenerate or hyperbolic \cite{BZ,Gromov,Hingston84}. For arbitrary metrics the theorems above give infinitely many closed geodesics, but no bound for their number up to length $L$. For infinite fundamental group in dimension at least four there are results for many groups, among them the infinite abelian groups \cite{BH} and all groups of manifolds that have a finite cover with first Betti number at least two \cite[Proposition 7]{RT}; see the introduction of \cite{RT} for a survey.
+
+\subsection{The idea of the proof}\label{sec:idea}
+Since a prime closed geodesic of length $\ell$ has about $X/\ell$ iterates of length at most $X$, the sum of the reciprocal lengths is the number of closed geodesics per unit of length, iterates included. Suppose that this sum converges, and let $S_H$ be its tail after the first $H$ prime closed geodesics. At most $XS_H$ of the closed geodesics of length at most $X$ are iterates of primes in the tail, and we can make $S_H$ as small as we like. Up to a small density, the metric then looks like one with finitely many prime closed geodesics. The known proofs exclude a finite list of primes, and we exclude a list whose tail has small density. The contradiction arises in three ways, according to the topology of the universal cover $M$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+\begin{scope}[shift={(1.7,4.35)}]
+  \draw[combink!45,fill=combink!5] plot[smooth cycle] coordinates {(1.048,-0.022) (1.042,0.086) (1.028,0.194) (1.006,0.301) (0.977,0.405) (0.940,0.507) (0.896,0.604) (0.845,0.697) (0.788,0.784) (0.725,0.866) (0.656,0.940) (0.583,1.008) (0.504,1.068) (0.422,1.120) (0.337,1.164) (0.250,1.198) (0.160,1.224) (0.069,1.240) (-0.022,1.246) (-0.114,1.244) (-0.204,1.231) (-0.293,1.210) (-0.379,1.179) (-0.463,1.139) (-0.543,1.091) (-0.619,1.034) (-0.690,0.969) (-0.757,0.897) (-0.817,0.818) (-0.871,0.733) (-0.918,0.643) (-0.959,0.547) (-0.992,0.447) (-1.018,0.344) (-1.035,0.238) (-1.045,0.131) (-1.048,0.022) (-1.042,-0.086) (-1.028,-0.194) (-1.006,-0.301) (-0.977,-0.405) (-0.940,-0.507) (-0.896,-0.604) (-0.845,-0.697) (-0.788,-0.784) (-0.725,-0.866) (-0.656,-0.940) (-0.583,-1.008) (-0.504,-1.068) (-0.422,-1.120) (-0.337,-1.164) (-0.250,-1.198) (-0.160,-1.224) (-0.069,-1.240) (0.022,-1.246) (0.114,-1.244) (0.204,-1.231) (0.293,-1.210) (0.379,-1.179) (0.463,-1.139) (0.543,-1.091) (0.619,-1.034) (0.690,-0.969) (0.757,-0.897) (0.817,-0.818) (0.871,-0.733) (0.918,-0.643) (0.959,-0.547) (0.992,-0.447) (1.018,-0.344) (1.035,-0.238) (1.045,-0.131)};
+  \draw[combblue,densely dotted,line width=0.7pt] plot[smooth] coordinates {(1.048,-0.049) (1.044,-0.016) (1.032,0.016) (1.012,0.049) (0.985,0.081) (0.950,0.113) (0.907,0.143) (0.858,0.173) (0.803,0.201) (0.741,0.228) (0.673,0.253) (0.601,0.276) (0.524,0.297) (0.443,0.316) (0.358,0.332) (0.271,0.346) (0.182,0.357) (0.091,0.365) (0.000,0.371) (-0.091,0.374) (-0.182,0.374) (-0.271,0.371) (-0.358,0.365) (-0.443,0.357) (-0.524,0.346) (-0.601,0.332) (-0.673,0.316) (-0.741,0.297) (-0.803,0.276) (-0.858,0.253) (-0.907,0.228) (-0.950,0.201) (-0.985,0.173) (-1.012,0.143) (-1.032,0.113) (-1.044,0.081) (-1.048,0.049)};
+  \draw[combblue,line width=1.1pt] plot[smooth] coordinates {(-1.048,0.049) (-1.044,0.016) (-1.032,-0.016) (-1.012,-0.049) (-0.985,-0.081) (-0.950,-0.113) (-0.907,-0.143) (-0.858,-0.173) (-0.803,-0.201) (-0.741,-0.228) (-0.673,-0.253) (-0.601,-0.276) (-0.524,-0.297) (-0.443,-0.316) (-0.358,-0.332) (-0.271,-0.346) (-0.182,-0.357) (-0.091,-0.365) (-0.000,-0.371) (0.091,-0.374) (0.182,-0.374) (0.271,-0.371) (0.358,-0.365) (0.443,-0.357) (0.524,-0.346) (0.601,-0.332) (0.673,-0.316) (0.741,-0.297) (0.803,-0.276) (0.858,-0.253) (0.907,-0.228) (0.950,-0.201) (0.985,-0.173) (1.012,-0.143) (1.032,-0.113) (1.044,-0.081) (1.048,-0.049)};
+  \draw[combamber,densely dotted,line width=0.7pt] plot[smooth] coordinates {(0.187,1.217) (0.231,1.201) (0.273,1.175) (0.313,1.141) (0.351,1.098) (0.386,1.046) (0.418,0.987) (0.447,0.920) (0.472,0.846) (0.494,0.766) (0.512,0.679) (0.527,0.588) (0.537,0.492) (0.543,0.393) (0.545,0.290) (0.543,0.185) (0.537,0.079) (0.526,-0.028) (0.512,-0.134) (0.494,-0.240) (0.472,-0.344) (0.446,-0.445) (0.417,-0.542) (0.385,-0.636) (0.350,-0.725) (0.312,-0.808) (0.272,-0.885) (0.230,-0.955) (0.186,-1.019) (0.140,-1.074) (0.094,-1.121) (0.047,-1.160) (-0.001,-1.189) (-0.048,-1.210) (-0.095,-1.222) (-0.142,-1.224) (-0.187,-1.217)};
+  \draw[combamber,line width=1.1pt] plot[smooth] coordinates {(-0.187,-1.217) (-0.231,-1.201) (-0.273,-1.175) (-0.313,-1.141) (-0.351,-1.098) (-0.386,-1.046) (-0.418,-0.987) (-0.447,-0.920) (-0.472,-0.846) (-0.494,-0.766) (-0.512,-0.679) (-0.527,-0.588) (-0.537,-0.492) (-0.543,-0.393) (-0.545,-0.290) (-0.543,-0.185) (-0.537,-0.079) (-0.526,0.028) (-0.512,0.134) (-0.494,0.240) (-0.472,0.344) (-0.446,0.445) (-0.417,0.542) (-0.385,0.636) (-0.350,0.725) (-0.312,0.808) (-0.272,0.885) (-0.230,0.955) (-0.186,1.019) (-0.140,1.074) (-0.094,1.121) (-0.047,1.160) (0.001,1.189) (0.048,1.210) (0.095,1.222) (0.142,1.224) (0.187,1.217)};
+  \draw[combink,densely dotted,line width=0.7pt] plot[smooth] coordinates {(-0.460,1.140) (-0.526,1.100) (-0.587,1.052) (-0.643,0.995) (-0.695,0.931) (-0.742,0.860) (-0.782,0.782) (-0.817,0.699) (-0.846,0.610) (-0.868,0.516) (-0.884,0.419) (-0.893,0.318) (-0.895,0.215) (-0.890,0.110) (-0.879,0.004) (-0.860,-0.101) (-0.836,-0.206) (-0.805,-0.310) (-0.767,-0.411) (-0.724,-0.508) (-0.676,-0.602) (-0.622,-0.692) (-0.564,-0.776) (-0.501,-0.854) (-0.434,-0.926) (-0.364,-0.990) (-0.292,-1.048) (-0.217,-1.097) (-0.141,-1.138) (-0.063,-1.170) (0.015,-1.193) (0.093,-1.207) (0.170,-1.212) (0.246,-1.208) (0.320,-1.194) (0.392,-1.172) (0.460,-1.140)};
+  \draw[combink,line width=1.1pt] plot[smooth] coordinates {(0.460,-1.140) (0.526,-1.100) (0.587,-1.052) (0.643,-0.995) (0.695,-0.931) (0.742,-0.860) (0.782,-0.782) (0.817,-0.699) (0.846,-0.610) (0.868,-0.516) (0.884,-0.419) (0.893,-0.318) (0.895,-0.215) (0.890,-0.110) (0.879,-0.004) (0.860,0.101) (0.836,0.206) (0.805,0.310) (0.767,0.411) (0.724,0.508) (0.676,0.602) (0.622,0.692) (0.564,0.776) (0.501,0.854) (0.434,0.926) (0.364,0.990) (0.292,1.048) (0.217,1.097) (0.141,1.138) (0.063,1.170) (-0.015,1.193) (-0.093,1.207) (-0.170,1.212) (-0.246,1.208) (-0.320,1.194) (-0.392,1.172) (-0.460,1.140)};
+\end{scope}
+\draw[combblue,line width=1.6pt] (4.1,5.00) -- ++(0.6,0) node[right,text=black] {$\ell_1=6.76$};
+\draw[combamber,line width=1.6pt] (4.1,4.45) -- ++(0.6,0) node[right,text=black] {$\ell_2=7.42$};
+\draw[combink,line width=1.6pt] (4.1,3.90) -- ++(0.6,0) node[right,text=black] {$\ell_3=7.87$};
+\node[anchor=west,align=left] at (7.2,4.45) {three prime closed geodesics\\ on the ellipsoid with half-axes $1$, $1.15$, $1.35$};
+\node[anchor=west] at (-0.1,2.70) {their multiples $m\ell_i$ up to $80$: density $\sum_i 1/\ell_i=0.41$};
+\draw[combink] (0,1.75) -- (12.60,1.75);
+\draw[combink] (0.000,1.75) -- ++(0,-0.08) node[below] {0};
+\draw[combink] (3.150,1.75) -- ++(0,-0.08) node[below] {20};
+\draw[combink] (6.300,1.75) -- ++(0,-0.08) node[below] {40};
+\draw[combink] (9.450,1.75) -- ++(0,-0.08) node[below] {60};
+\draw[combink] (12.600,1.75) -- ++(0,-0.08) node[below] {80};
+\draw[combblue,line width=1.1pt] (1.065,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (2.130,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (3.195,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (4.260,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (5.326,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (6.391,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (7.456,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (8.521,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (9.586,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (10.651,1.75) -- ++(0,0.6);
+\draw[combblue,line width=1.1pt] (11.716,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (1.169,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (2.338,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (3.508,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (4.677,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (5.846,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (7.015,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (8.185,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (9.354,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (10.523,1.75) -- ++(0,0.6);
+\draw[combamber,line width=1.1pt] (11.692,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (1.239,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (2.478,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (3.717,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (4.956,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (6.195,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (7.434,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (8.673,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (9.912,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (11.151,1.75) -- ++(0,0.6);
+\draw[combink,line width=1.1pt] (12.390,1.75) -- ++(0,0.6);
+\node[anchor=west] at (-0.1,0.95) {the multiples $c$ for which $c/5$ is also a multiple: density $0.08$};
+\draw[combink] (0,0.00) -- (12.60,0.00);
+\draw[combink] (0.000,0.00) -- ++(0,-0.08) node[below] {0};
+\draw[combink] (3.150,0.00) -- ++(0,-0.08) node[below] {20};
+\draw[combink] (6.300,0.00) -- ++(0,-0.08) node[below] {40};
+\draw[combink] (9.450,0.00) -- ++(0,-0.08) node[below] {60};
+\draw[combink] (12.600,0.00) -- ++(0,-0.08) node[below] {80};
+\draw[combblue!18,line width=0.8pt] (1.065,0) -- ++(0,0.6);
+\draw[combblue!18,line width=0.8pt] (2.130,0) -- ++(0,0.6);
+\draw[combblue!18,line width=0.8pt] (3.195,0) -- ++(0,0.6);
+\draw[combblue!18,line width=0.8pt] (4.260,0) -- ++(0,0.6);
+\draw[combblue,line width=1.4pt] (5.326,0) -- ++(0,0.6);
+\draw[combblue!18,line width=0.8pt] (6.391,0) -- ++(0,0.6);
+\draw[combblue!18,line width=0.8pt] (7.456,0) -- ++(0,0.6);
+\draw[combblue!18,line width=0.8pt] (8.521,0) -- ++(0,0.6);
+\draw[combblue!18,line width=0.8pt] (9.586,0) -- ++(0,0.6);
+\draw[combblue,line width=1.4pt] (10.651,0) -- ++(0,0.6);
+\draw[combblue!18,line width=0.8pt] (11.716,0) -- ++(0,0.6);
+\draw[combamber!18,line width=0.8pt] (1.169,0) -- ++(0,0.6);
+\draw[combamber!18,line width=0.8pt] (2.338,0) -- ++(0,0.6);
+\draw[combamber!18,line width=0.8pt] (3.508,0) -- ++(0,0.6);
+\draw[combamber!18,line width=0.8pt] (4.677,0) -- ++(0,0.6);
+\draw[combamber,line width=1.4pt] (5.846,0) -- ++(0,0.6);
+\draw[combamber!18,line width=0.8pt] (7.015,0) -- ++(0,0.6);
+\draw[combamber!18,line width=0.8pt] (8.185,0) -- ++(0,0.6);
+\draw[combamber!18,line width=0.8pt] (9.354,0) -- ++(0,0.6);
+\draw[combamber!18,line width=0.8pt] (10.523,0) -- ++(0,0.6);
+\draw[combamber,line width=1.4pt] (11.692,0) -- ++(0,0.6);
+\draw[combink!18,line width=0.8pt] (1.239,0) -- ++(0,0.6);
+\draw[combink!18,line width=0.8pt] (2.478,0) -- ++(0,0.6);
+\draw[combink!18,line width=0.8pt] (3.717,0) -- ++(0,0.6);
+\draw[combink!18,line width=0.8pt] (4.956,0) -- ++(0,0.6);
+\draw[combink,line width=1.4pt] (6.195,0) -- ++(0,0.6);
+\draw[combink!18,line width=0.8pt] (7.434,0) -- ++(0,0.6);
+\draw[combink!18,line width=0.8pt] (8.673,0) -- ++(0,0.6);
+\draw[combink!18,line width=0.8pt] (9.912,0) -- ++(0,0.6);
+\draw[combink!18,line width=0.8pt] (11.151,0) -- ++(0,0.6);
+\draw[combink,line width=1.4pt] (12.390,0) -- ++(0,0.6);
+\end{tikzpicture}
+\caption{Why iteration helps. The reciprocal lengths add up to the density of all closed geodesics on the length axis. After comparison with the axis scaled by $1/p$, only the lengths $c$ with $c/p$ critical can carry a change of the traces, apart from a set of density zero. Their density is smaller by the factor $p$. The picture shows $p=5$ and only three of the primes. The surface is only an illustration, since we use the argument in dimension at least four.}
+\label{fig:combs}
+\end{figure}
+
+\emph{Several cohomology generators (Section~\ref{multi}).} A closer look at the argument of Vigu\'e-Poirrier and Sullivan gives more than unbounded Betti numbers: at least $cX$ of the degrees between $X$ and $2X$ have a Betti number of at least $cX$. By a theorem of Gromov, these classes are carried by loops of length at most a constant times $X$. But the first $H$ primes contribute a bounded rank in each degree, and the tail reaches only a small fraction of the degrees. This is a contradiction.
+
+\emph{One generator, dimension at least four (Section~\ref{odd}).} We compare loops of length below $a$ with loops of length below $a/p$ for a large prime number $p$. If we traverse the latter $p$ times, we obtain exactly the loops in the first set that are fixed by the rotation through $1/p$. Let $T(a)$ be the number of independent cohomology classes, in degrees of one parity, that exist at level $a$ but do not come from the whole loop space. The localization theorem, which compares a space with the fixed points of a cyclic group, gives $T(a)\ge T(a/p)$. We show that $T$ is bounded outside a set of levels of small proportion. For almost every $u$ the integers $T(u),T(pu),T(p^2u),\dots$ therefore form a bounded nondecreasing sequence, which is eventually constant. It follows that $T(a)=T(a/p)$ for the levels $a$ next to almost every critical length $c$, that is, next to the length of almost every closed geodesic, iterates included.
+
+The reversal of loops acts on cohomology as an involution. Its \emph{trace} in one degree is the dimension of the eigenspace for $1$ minus the dimension of the eigenspace for $-1$. We follow the difference of the traces in two neighbouring degrees, and we count in two ways the degrees in which it changes below a level of size $X$. The topology forces many changes: at low levels the difference is zero, while for the whole loop space it is not zero along an arithmetic progression of degrees \cite[Proposition 3.1]{CDZ}. So it has to change in at least a constant times $X$ degrees, and the constant does not depend on $p$. The lengths allow only few changes: one closed geodesic can change the difference only in a bounded number of degrees, and at a critical length $c$ as above there is no change at all, unless $c/p$ is the length of a closed geodesic too. The number of these $c$ up to $X$ is at most $XS/p$, where $S$ is the sum (Figure~\ref{fig:combs}), and at most $H$ geodesics outside the tail share one length. If we choose first $H$ and then $p$ large, the two counts contradict each other.
+
+\emph{The three-sphere (Section~\ref{sec:sthree}).} Here the traces of the whole loop space cancel in the degrees that we would need \cite[Remark 5.1]{CDZ}. We compare the levels $a$ and $2a$ instead, with coefficients modulo two, and use the reflection argument of \cite{CROSS}, whose strategy goes back to the manuscript \cite{OAI} on spheres. The number of classes that do not come from the whole loop space is at least as large at level $2a$ as at level $a$. As before, the two numbers agree next to almost every critical length, but they differ whenever one of certain global classes appears for the first time. Such classes appear in a positive proportion of all degrees.
+
+When there are only finitely many primes, one can choose a level at which $T$ is maximal and work near it, as in \cite{CROSS,CDZ,OAI}. Under our assumption there may be no maximum and no uniform bound for the local homology. The new step is to replace the maximum by a bound that holds outside a set of levels of small density (Section~\ref{common}). We also count the \emph{degrees} in which something can change, and not the size of the change, so that a single very degenerate geodesic does no harm.
+
+The proof uses results of the recent preprints \cite{CDZ} in dimension at least four, \cite{CROSS} for the three-sphere and \cite{Albach} for the two-sphere. From our earlier preprint \cite{Goel} we take the polygon model and, for the three-sphere, bounds for the length filtration. The reduction to simply connected manifolds and the low-dimensional cases are in Section~\ref{sec:descent}, and Section~\ref{sec:discussion} discusses open problems. The appendices contain three technical proofs: the local geometry of the length filtration (Appendix~\ref{app:geom}), Gromov's linear bound (Appendix~\ref{app:gromov}), and a filling bound for Finsler length (Appendix~\ref{app:filling}).
+
+\section{What a convergent sum would imply}\label{common}
+
+In Sections~\ref{common} to~\ref{sec:sthree} the manifold $M$ is closed and simply connected of dimension $n$, and $F$ is a smooth strongly convex reversible Finsler metric on $M$. Thus $F$ is smooth off the zero section, $F(x,-v)=F(x,v)$, and the fibre Hessian of $F^2/2$ is positive definite off zero. Write
+\[
+ \Lambda=H^1(\mathbb R/\mathbb Z,M),\quad
+ \Lambda_a=\left\{\gamma\in\Lambda:\int_0^1 F(\dot\gamma)^2\,dt<a^2\right\},
+ \qquad \Lambda_\infty=\Lambda .
+\]
+The constant loops are identified with $M$. Reversal is $R\gamma(t)=\gamma(-t)$.
+A geodesic below always has constant nonzero speed. Its length equals the square root of its energy.
+
+Suppose, towards a contradiction, that
+\begin{equation}\label{sum}
+ S=\sum_i\ell_i^{-1}<\infty,\qquad S_H=\sum_{i>H}\ell_i^{-1},
+\end{equation}
+where $i$ runs over prime images and $\ell_i$ is their prime length. An unordered sum of positive terms is the supremum of finite subsums. Thus there are finitely many images below every length bound. An image determines a unit speed geodesic up to phase and direction, and the two oriented circles of a closed geodesic are different (Appendix~\ref{app:geom}).
+
+We call a number $a>0$ a \emph{cut}, and we think of $\Lambda_a$ as the loops below $a$. The $m$-fold iterates of the prime image $i$ form two critical circles at level $m\ell_i$, one for each direction. We call the pair $(i,m)$ with $m\ge1$ a \emph{label} of length $m\ell_i$. A number is an \emph{event}, or a \emph{critical length}, if it is the length of some label. One event can carry several labels. A cut that is not an event is \emph{regular}, and a \emph{regular interval} is a component of the set of regular cuts.
+
+The first $H$ images form the \emph{head}, and the others form the \emph{tail}. If there are fewer than $H$ images, the tail is empty. The image $i$ has at most $X/\ell_i$ labels of length at most $X$. Hence
+\begin{equation}\label{tail}
+ \#\{(i,m):i>H,\ m\ell_i\le X\}\le XS_H .
+\end{equation}
+For $H=0$ this says that there are at most $XS$ labels up to $X$. In Sections~\ref{common} to~\ref{sec:sthree} the convergence of the sum enters only through \eqref{tail} and through $S_H\to0$.
+
+\subsection{Geometry at a finite cut}
+We detail the uniformities required when the list of primes can be infinite. The polygon construction is that of \cite[\S4]{Goel}, with the local iteration argument of \cite[Appendix]{CDZ}; for spheres, related constructions were introduced by Kitamura \cite[Section 5]{Kit}. All ordinary ranks are over a fixed field.
+
+\begin{proposition}\label{geom}
+Suppose that \eqref{sum} holds. Fix a field of coefficients and an integer $k\ge2$, and let $G$ be a group generated by some of the following: the rotation by $1/k$, the reversal $R$.
+\begin{enumerate}[label=(\alph*)]
+\item If $a$ is regular, then $H_*(\Lambda_a,M)$ is finite-dimensional.
+\item If $[a,b]$ contains no event, then the inclusion $\Lambda_a\to\Lambda_b$ induces isomorphisms in ordinary homology, in Borel cohomology for $G$, and on the fixed sets of the rotation.
+\item Let $a<c<b$, and let $c$ be the only event in $[a,b]$. Then $H_*(\Lambda_b,\Lambda_a)$ is the direct sum of local groups, one for each oriented circle at level $c$. In Borel cohomology for $G$ there is one summand for each $G$-orbit of circles. The reversal carries the summand of a circle to the summand of the reversed circle. The splitting is compatible with restriction to the fixed set of the rotation and with products by classes of the whole loop space.
+\item The ordinary local groups at one orientation of $(i,m)$ are supported in the degrees
+\[
+ [I_{i,m},I_{i,m}+\nu_{i,m}],\qquad 1\le\nu_{i,m}\le 2n ,
+\]
+where $I$ is the index and $\nu$ the full nullity. Their total rank is bounded over all iterates of any \emph{fixed} prime.
+\item There are numbers $\Delta_i\ge0$ with
+\[
+ |I_{i,m}-m\Delta_i|\le n,\qquad
+ |I_{i,2m}-2I_{i,m}|\le n,\qquad
+ I_{i,2m}\ge I_{i,m},\qquad
+ \sup_i\Delta_i/\ell_i<\infty .
+\]
+\end{enumerate}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:geom}. It replaces loops by polygons with short edges, on a compact set that contains only the finitely many critical circles below the cut. All bounds then follow for one prime geodesic at a time. This is why the proposition holds even though the list of all primes may be infinite.
+
+\subsection{From almost every cut to almost every crossing}
+
+A function $T$ of the regular cuts is called \emph{tight} if for each $\epsilon>0$ there is a constant $K$ such that, for all large $X$, the set $\{a\in[X,2X]:|T(a)|>K\}$ has Lebesgue measure at most $\epsilon X$. In words: outside a set of cuts of small proportion, $T$ is bounded, and the bound does not depend on $X$. The events form a set of measure zero, and we ignore them in such statements.
+
+\begin{lemma}\label{strip}
+Let $D>0$. For each $H$ there is a subset of $[X,2X]$ of measure at most $2D(2X+D)S_H$ such that, for every other cut $a\in[X,2X]$, all labels with length in $[a-D,a+D]$ belong to the first $H$ images. The sum of the ordinary local ranks of all labels in $[a-D,a+D]$ is a tight function of $a$.
+\end{lemma}
+\begin{proof}
+A label of the tail spoils only the cuts within distance $D$ of its length, and these form an interval of length $2D$. Only labels of length at most $2X+D$ matter, and by \eqref{tail} there are at most $(2X+D)S_H$ of them in the tail. This proves the first assertion. For the second one let $\epsilon>0$ and choose $H$ with $5DS_H\le\epsilon$. For $X\ge2D$ the exceptional set has measure at most $\epsilon X$. For every other cut the interval $[a-D,a+D]$ contains at most $1+2D/\ell_i$ multiples of $\ell_i$ for each $i\le H$, and no other labels. By Proposition~\ref{geom}(d) their ranks are bounded for each of these finitely many images.
+\end{proof}
+
+\begin{lemma}\label{dilation}
+Let $T$ be nonnegative, integer valued, constant on each regular interval and tight. Suppose that for a fixed integer $p\ge2$,
+\[ T(a)\ge T(a/p) \]
+at every regular cut $a$. Call an event \emph{good} (for $T$ and $p$) if $T(a)=T(a/p)$ for all $a$ in the two regular intervals next to it. Then the events up to $X$ that are not good carry together only $o(X)$ labels.
+\end{lemma}
+
+\begin{proof}
+If $c$ is an event, so is $pc$. Hence $a/p$ is regular if $a$ is, and $T(a/p)$ is constant on each regular interval. Call a regular interval, and every cut in it, \emph{bad} if $T(a)>T(a/p)$.
+
+\emph{Step 1: bad cuts have density zero.} For almost every $u\in[1,p]$ all numbers $p^ku$ are regular, and the integers $T(p^ku)$ do not decrease with $k$. We cover $[1,p]$ by finitely many dyadic intervals and use that $T$ is tight. For each $\epsilon>0$ this gives a number $K$ such that, for all large $k$, the set of $u$ with $T(p^ku)>K$ has measure at most $\epsilon$. These sets increase with $k$. So the limit of $T(p^ku)$ exceeds $K$ only on a set of measure at most $\epsilon$, and it is finite for almost every $u$. A nondecreasing sequence of integers with a finite limit is constant from some index on. Hence the measure of the $u$ with $T(p^ku)\ne T(p^{k-1}u)$ tends to zero. In other words, the proportion of bad cuts in $[p^k,p^{k+1}]$ tends to zero. We sum over $k$ and find that the bad cuts below $2X$ have total length $o(X)$.
+
+\emph{Step 2: few events touch a bad interval.} Fix $\delta>0$ and let $X>\delta$. A bad interval of length at least $\delta$ next to an event up to $X$ contains a segment of length $\delta$ in $(0,2X)$. By Step 1 there are only $o(X)$ such intervals, and each touches at most two events. It remains to count the number $N_\delta(X)$ of events up to $X$ that touch an interval shorter than $\delta$. We claim that
+\[ \lim_{\delta\downarrow0}\limsup_{X\to\infty}N_\delta(X)/X=0 . \]
+Only one event touches the interval that begins at zero. Now fix $H_0$. If an endpoint of a short interval carries a label of an image after $H_0$, then this label has length at most $X+\delta$. It borders at most two intervals, and each of them has two endpoints. This accounts for at most $4(X+\delta)S_{H_0}$ events. In all other short intervals the endpoints are multiples of $\ell_i$ and $\ell_j$ with $i,j\le H_0$. If $\ell_i/\ell_j$ is rational, then distinct multiples have a positive minimal distance, and there is no such interval for small $\delta$. If $\ell_i/\ell_j$ is irrational and $m\ell_i$ lies within $\delta$ of a multiple of $\ell_j$, then $\|m\ell_i/\ell_j\|_{\mathbb R/\mathbb Z}<\delta/\ell_j$. By equidistribution these multiples $m\ell_i$ have density at most $2\delta/(\ell_i\ell_j)$ on the length axis, for small $\delta$. We let $\delta$ tend to zero for fixed $H_0$, and then let $H_0$ tend to infinity. This proves the claim.
+
+\emph{Step 3: from events to labels.} By Step 2 only $o(X)$ events up to $X$ are not good. An event carries at most one label of each image. So for each $H$ these events carry at most $H\,o(X)$ labels of the head, and at most $XS_H$ labels of the tail. We divide by $X$, let $X$ tend to infinity, and then let $H$ tend to infinity.
+\end{proof}
+
+\section{Several rational cohomology generators}\label{multi}
+We will use a quantitative feature of the argument of Vigu\'e-Poirrier and Sullivan \cite[pp.~637--643]{VPS}. Counting only the total Betti number up to a cutoff could be misleading here since a single highly degenerate orbit might contribute a large rank.
+
+\begin{lemma}\label{many}
+If $M$ is simply connected and $H^*(M;\mathbb Q)$ requires at least two algebra generators, there is $c>0$ such that, for every large $X$, at least $cX$ distinct integers $j\in[X,2X]$ satisfy
+\[
+                         \dim H^j(\Lambda;\mathbb Q)\ge cX.
+\]
+\end{lemma}
+\begin{proof}
+Take a minimal Sullivan model $(\bigwedge V,d)$ over $\mathbb Q$ ordered by nondecreasing degree. The generators have degree at least two and $d$ is decomposable. There are at least two odd generators by \cite[Propositions 1--3]{VPS}, see also \cite[Lemma 4.1]{HV}. Denote the first two by $y,z$, and all the even generators preceding $z$ by $x_1,\ldots,x_r$ in their original order. The free-loop model \cite[p.~637]{VPS} is
+\[
+ A=(\bigwedge(V\oplus sV),D),\qquad Dv=dv,\quad D(sv)=-s(dv),
+\]
+where $s$ is the degree $-1$ derivation with $s^2=0$. The continuous and Sobolev loop models have the same cohomology, as seen by short polygon approximation on compact families.
+
+Quotient successively by $x_1,\ldots,x_r$, keeping all the $sx_i$. At its step each $x_i$ is a closed non-zero-divisor. Indeed the earlier even generators are gone, and a decomposable differential cannot be formed from $y$ alone. For a step $B\to B/(x_i)$ the exact sequence of multiplication by $x_i$ gives
+\[
+ b_j(B/(x_i))\le b_j(B)+b_{j+1-|x_i|}(B),
+\]
+where $b_j$ denotes the dimension in cohomology. In the final quotient $s y$ and $s z$ are closed since $dy,dz$ are decomposable polynomials in the preceding even generators. A term in $D(sx_i)$ surviving there contains some $sx_k$ with $k<i$ because $dx_i$ is a sum of products of $y$ with positive-degree even-generator monomials. Thus the elements
+\[
+                    (sx_1)\cdots(sx_r)(sy)^a(sz)^b,\qquad a,b\ge0,
+\]
+are cycles. Projection killing all unsuspended generators maps them to independent monomials in an algebra with zero differential. This also proves independence in cohomology.
+
+Put $e=\sum_i(|x_i|-1)$ and $l=\operatorname{lcm}(|y|-1,|z|-1)$. At degree $e+tl$ the choices $a=ul/(|y|-1)$ and $b=(t-u)l/(|z|-1)$ for $0\le u\le t$ give at least $t+1$ classes. Iterating the displayed inequality bounds this number by a sum of $2^r$ Betti numbers of $A$ at fixed shifts. Take $e+tl$ in $[5X/4,7X/4]$. Some shifted term is at least $(t+1)/2^r$, and each degree can serve at most $2^r$ choices of $t$. This proves the claim.
+\end{proof}
+
+The next lemma is Gromov's linear length bound \cite{Gromov}. It holds over every field with the same constant.
+\begin{lemma}[Gromov]\label{gromov}
+For a compact simply connected $M$ there is $C$ such that
+$H_j(\Lambda_{C(j+1)})\to H_j(\Lambda)$ is onto in every degree over any field.
+\end{lemma}
+The proof is in Appendix~\ref{app:gromov}.
+
+\begin{proposition}\label{prop:several}
+Let $M$ be a closed simply connected manifold whose rational cohomology ring requires at least two generators. Then the sum of the reciprocal lengths diverges for every smooth strongly convex reversible Finsler metric on $M$.
+\end{proposition}
+\begin{proof}
+Suppose that the sum converges. Let $X$ be large and let $\mathcal J$ be the set of at least $cX$ degrees in Lemma~\ref{many}. Choose a regular cut $b$ between $C(2X+1)$ and $C(2X+1)+1$. By Lemma~\ref{gromov} the space $\Lambda_b$ has homology of rank at least $cX$ in every degree $j\in\mathcal J$. Since $j>n$, the constant loops contribute nothing, and the exact sequences of successive sublevels show that the labels below $b$ together contribute rank at least $cX$ in degree $j$. We compare this with what the labels can contribute, using Proposition~\ref{geom}(d) and (e).
+
+\emph{Head.} An image with $\Delta_i=0$ contributes only in degrees at most $3n$. If $\Delta_i>0$, then the label $(i,m)$ contributes in degree $j$ only if $|j-m\Delta_i|\le3n$. This holds for boundedly many $m$, and each contributes a bounded rank. So the first $H$ images contribute at most a constant $c_H$ in each degree $j>3n$.
+
+\emph{Tail.} A label contributes in at most $2n+1$ degrees. By \eqref{tail} the labels of the tail contribute in at most $(2n+1)(C(2X+1)+1)S_H$ degrees altogether.
+
+Choose $H$ so large that the last number is smaller than $cX$ for all large $X$. Then some degree $j\in\mathcal J$ receives nothing from the tail, and $cX\le c_H$. This is false for large $X$.
+\end{proof}
+
+\begin{remark}\label{rem:irreversible}
+The proof of Proposition~\ref{prop:several} does not use reversibility. Let $F$ be any smooth strongly convex Finsler metric on $M$, and count prime closed geodesics with their direction. One image carries at most two of them, because some open piece of it is an embedded arc, and a geodesic is determined by a point of this arc and its direction there. The parts of Proposition~\ref{geom} on ordinary homology hold for $F$ with the same proof, one oriented circle at a time. The results of \cite{Goel} that are cited in Appendix~\ref{app:geom} are stated for reversible metrics. Their proofs use reversibility only for the symmetry under loop reversal and for the count of images, and neither is needed here. The argument above then shows that the sum of the reciprocal lengths diverges for every such metric if $H^*(M;\mathbb Q)$ requires at least two generators. Katok's examples have one generator.
+\end{remark}
+
+\section{One rational generator in dimension at least four}\label{odd}
+
+Suppose that $M$ is simply connected and
+\[
+ H^*(M;\mathbb Q)=\mathbb Q[x]/(x^{h+1}),\qquad
+ d=|x|\ge 2,\qquad n=hd\ge 4 .
+\]
+Here $h=1$ if $d$ is odd. We work under the contrary assumption $S<\infty$.
+We use the odd-prime argument of Chen, Deng and Zhang \cite{CDZ}
+(numbering of arXiv:2612.19995v1). For the ordinary cohomology that fails to extend we need only a bound outside a set of levels of small proportion. At exceptional crossings we
+will count the \emph{degrees} in which a trace can change, regardless of
+the size of the change.
+
+\subsection{The length estimates}
+For a sufficiently large odd prime $p$ write $k=\mathbb F_p$. We exclude
+the finite set of primes in \cite[\S4, (4.1)]{CDZ}, so the same
+one-generator presentation holds over $k$.
+
+\begin{lemma}\label{odd-length}
+There are constants $D_p,E_p$ and a constant $C>0$ independent of $p$
+such that the map
+\[
+ i_{a,j}\colon H_j(\Lambda_a,M;k)\longrightarrow H_j(\Lambda_\infty,M;k)
+\]
+is onto if $a>Cj+E_p$, and its kernel maps to zero in
+$H_j(\Lambda_{a+D_p},M;k)$ for every $a>0$ and $j\ge0$.
+\end{lemma}
+
+For Riemannian metrics this is contained in \cite[Theorem B]{CDZ}. The onto part follows from Lemma~\ref{gromov}, which holds over every field with the same constant. This is why $C$ does not depend on $p$. The statement about the kernel needs more care, since a comparison of norms would multiply $a$ by a constant. In Appendix~\ref{app:filling} we therefore carry the argument of \cite[\S\S6--8]{CDZ} through with Finsler length. The idea is to cut a based loop into two loops and to test one of them with a cocycle that vanishes on short loops. This lowers the degree of a cycle by a fixed amount and costs only a bounded amount of length. In this way every degree is reduced to finitely many degrees, where a bounded filling exists.
+
+\subsection{Localization and extendible classes}
+
+Let $\mathbb T=\mathbb R/\mathbb Z$ act by rotation and let $R$ be loop reversal. For an invariant pair $Y$ let $B(Y)=H^*(Y;k)$ be its ordinary cohomology and $A(Y)=H^*_{\mathbb T}(Y;k)$ its equivariant cohomology for the rotation. For $Y=(\Lambda_a,M)$ we write $B_a$ and $A_a$, also for $a=\infty$. The image
+\[ V_a=\operatorname{im}(B_\infty\to B_a) \]
+consists of the classes at level $a$ that come from the whole loop space. Put $\varepsilon=d-1\bmod2$ and $\bar\varepsilon=1-\varepsilon$. A subscript $\varepsilon$ or $\bar\varepsilon$ denotes the sum of all degrees of that parity.
+
+We follow two numbers. The first one counts the classes that do not come from the whole loop space:
+\[ T(a)=\dim_k(B_{a,\varepsilon}/V_{a,\varepsilon}). \]
+The second one is a trace. For an involution $R$ of a finite-dimensional space let $\sigma=\dim\ker(R-1)-\dim\ker(R+1)$, an integer. We call $\sigma$ the \emph{trace} and put
+\[ J_a(q)=\sigma(B_a^q)-\sigma(B_a^{q-1}). \]
+
+We use two facts about the whole loop space \cite[Proposition 3.1]{CDZ}.
+\begin{enumerate}[label=(L\arabic*)]
+\item The map $A_{\infty,\varepsilon}\to B_{\infty,\varepsilon}$ is onto.
+\item There is an infinite arithmetic progression $\mathcal D$ of positive degrees of parity $\varepsilon$ with $J_\infty(q)\ne0$ for all $q\in\mathcal D$. Its step $g$ does not depend on $p$.
+\end{enumerate}
+The proof in \cite[\S\S4--5]{CDZ} uses no metric, and it does not assume that there are only finitely many prime geodesics. The lift in (L1) is proved over the local integers before the coefficients are reduced. For $d=2$ and $h\ge2$, (L2) uses that the reversal has opposite signs in the degrees $2+2hj$ and $3+2hj$ with $j\ge1$.
+
+For $q\in\mathcal D$ the number $J_a(q)$ is zero at low levels. At suitable high levels it equals $J_\infty(q)\ne0$, for all but a bounded number of the degrees $q\in\mathcal D$ in the range that we consider. For these $q$ it has to change at some event. In Section~\ref{sec:traces} we count these changes.
+
+Here are the filtered parts of \cite[\S\S2--3]{CDZ} that we need.
+For the degree-two Euler class $u$ we have $R^*u=-u$, and the
+circle Gysin sequence gives
+\begin{equation}\label{odd-gysin}
+ 0\longrightarrow A^j/u A^{j-2}\longrightarrow B^j
+ \longrightarrow \ker(u:A^{j-1}\to A^{j+1})(-)
+ \longrightarrow0 ,
+\end{equation}
+where $(-)$ reverses the involution because $R$ reverses the fiber.
+For $C_p\subset\mathbb T$ of order $p$ we have, naturally,
+\[
+ H^*_{C_p}(Y;k)=A(Y)\oplus s A(Y),\qquad
+ |s|=1,\quad s^2=0,\quad R^*s=-s .
+\]
+Indeed the circle bundle from the $C_p$ construction to the
+$\mathbb T$ construction has Euler class $pu=0$ in $k$, and the
+class $s$ from $BC_p$ restricts to a fiber generator
+\cite[(2.2)]{CDZ}. Taking the quotient by $s$ gives
+$A(Y)$, which for trivial $C_p$ action is $B(Y)[u]$.
+
+For finite regular sublevels and their pairs, restriction gives
+\begin{equation}\label{odd-loc}
+ A(Y)[u^{-1}]\simeq B(Y^{C_p})[u,u^{-1}] .
+\end{equation}
+We first prove the corresponding statement for $C_p$. As in Appendix~\ref{app:geom} we replace the sublevels by spaces of polygons, with a number of vertices that is divisible by $2p$. Since $F$ is reversible, this replacement commutes with $C_p$ and with $R$. The polygons below the cut form an open subset of a product of copies of $M$, hence a smooth manifold, and $C_p$ permutes the vertices. (The energy is only $C^1$, but here we use only the action.) We cover this manifold by an invariant tubular neighborhood of the fixed set and by the complement of the fixed set. Since $p$ is prime, $C_p$ acts freely on the complement and on the overlap. The Borel cohomology of a free action is the cohomology of the quotient. The quotient is a finite-dimensional manifold, so this cohomology vanishes after we invert $u$. Mayer--Vietoris gives the localization isomorphism for sublevels, and the exact sequence gives it for pairs. We return to loops and take the quotient by $s$ on both sides, which gives \eqref{odd-loc}. We go through $C_p$ because the full circle does not act on polygons.
+
+Finally, the iteration $\gamma(t)\mapsto\gamma(pt)$ multiplies the square root of the energy by $p$. It identifies $\Lambda_{a/p}$ with the fixed set $\Lambda_a^{C_p}$.
+
+For finite regular $a$, $A_a$ is finitely generated over $k[u]$:
+lift a homogeneous basis of $A_a/uA_a$, finite by
+\eqref{odd-gysin} and Proposition~\ref{geom}, and induct on degree.
+All torsion is killed by a power of $u$, since a polynomial with
+nonzero constant term acts injectively by lowest degree comparison.
+For both parities put
+\[
+ t_{a,\varepsilon}=\dim_k\ker(u|A_{a,\varepsilon}),\qquad
+ t_{a,\bar\varepsilon}=\dim_k\ker(u|A_{a,\bar\varepsilon}).
+\]
+Thus $t_{a,\bar\varepsilon}=0$ means that $A_{a,\bar\varepsilon}$ is torsion-free.
+
+\begin{lemma}\label{odd-codim}
+The full codimension $\dim_k(B_a/V_a)$ is tight on $[X,2X]$
+as $X\to\infty$ for fixed $p$. At each regular $a$,
+\[
+ T(a)\ \ge\ T(a/p)+t_{a,\bar\varepsilon}.
+\]
+\end{lemma}
+\begin{proof}
+By duality over $k$, the full codimension is the total kernel
+dimension in Lemma~\ref{odd-length}. For any regular
+$b\in(a+D_p,a+D_p+1)$, this is bounded by the total dimension of
+$H_*(\Lambda_b,\Lambda_a;k)$ by the triple sequence. Sum the local ranks in
+this strip and apply Lemma~\ref{strip}. The finite head used here
+may depend on $p$ and on the desired probability bound.
+
+For the inequality we follow \cite[Proposition 2.2]{CDZ}. We show that
+\begin{align*}
+ \dim B_{a,\varepsilon}&=\dim B_{a/p,\varepsilon}+t_{a,\varepsilon}+t_{a,\bar\varepsilon},\\
+ \dim V_{a,\varepsilon}&\le\dim V_{a/p,\varepsilon}+t_{a,\varepsilon}.
+\end{align*}
+The difference is the assertion.
+
+For the first line, note that $a/p$ is regular because $a$ is. The module $A_a$ is a direct sum of free and cyclic torsion modules over $k[u]$. By \eqref{odd-loc} the free part of $A_{a,\varepsilon}$ has rank $\dim B_{a/p,\varepsilon}$. Each torsion summand contributes one dimension to the kernel of $u$ and one to the cokernel. So $A_{a,\varepsilon}/uA_{a,\varepsilon}$ has dimension $\dim B_{a/p,\varepsilon}+t_{a,\varepsilon}$, and \eqref{odd-gysin} adds the kernel of $u$ in the other parity.
+
+For the second line let $W$ be the image of $A_{\infty,\varepsilon}$ in $A_{a,\varepsilon}$. By (L1) it maps onto $V_{a,\varepsilon}$, and $uW$ maps to zero. Hence
+\[ \dim V_{a,\varepsilon}\le\dim(W/uW)\le\operatorname{rank}_{k[u]}W+t_{a,\varepsilon}. \]
+It remains to show that $\operatorname{rank}_{k[u]}W\le\dim V_{a/p,\varepsilon}$. We restrict $W$ to the fixed set $\Lambda_a^{C_p}$, which is $\Lambda_{a/p}$. Classes in $W$ come from the whole loop space. So their restrictions factor through the fixed set $\Lambda^{C_p}$ of the whole loop space, where the values lie in $B_\infty[u]$. Hence they lie in $V_{a/p,\varepsilon}[u]$. This is a free module of rank $\dim V_{a/p,\varepsilon}$. By \eqref{odd-loc} the kernel of the restriction is torsion, so the rank does not drop. Note that we use \eqref{odd-loc} only at the finite level $a$.
+\end{proof}
+
+\subsection{Counting changes of trace}\label{sec:traces}
+
+The number $T(a)$ is constant on each regular interval, because ordinary restriction is an isomorphism between regular cuts with no event between them. It is tight, because it is at most the full codimension in Lemma~\ref{odd-codim}. By Lemmas~\ref{dilation} and~\ref{odd-codim}, the events up to $2X$ that are not good carry together only $o(X)$ labels, for each fixed admissible $p$.
+
+\begin{lemma}\label{odd-cross}
+At a good crossing $c$ with $c/p$ regular, $J_a(q)$ cannot change
+for any $q\equiv\varepsilon\pmod2$. At any crossing with $m_c$
+labels, the number of degrees $q$ in which it can change is at most
+$(2n+3)m_c$.
+\end{lemma}
+
+\begin{proof}
+Take regular cuts $a_-<c<a_+$ with no other crossing. Put
+$Y=(\Lambda_{a_+},\Lambda_{a_-})$ and use signs as subscripts for the two
+sublevels. The $C_p$-equivariant local splitting of
+Proposition~\ref{geom} pairs the oriented circles under reversal.
+Consequently the integer trace on $H^j_{C_p}(Y;k)$ is zero.
+The decomposition with $s$ identifies it with
+$\sigma(A^j(Y))-\sigma(A^{j-1}(Y))$. Hence $\sigma(A^j(Y))=0$
+for all $j$.
+
+In the good case $A_{\pm,\bar\varepsilon}$ are free by
+Lemma~\ref{odd-codim}. With $\tau_\pm(j)=\sigma(A_\pm^j)$,
+subtracting the traces in \eqref{odd-gysin} at degrees $q,q-1$
+gives
+\[
+ J_{a_\pm}(q)=\tau_\pm(q)-\tau_\pm(q-1)
+                  +\tau_\pm(q-2)-\tau_\pm(q-3).
+\]
+Indeed the possible kernel terms in degree $q-2$ cancel, and
+those in degrees $q-1,q-3$ vanish. Let $K,Q$ denote the kernel
+and cokernel of $A_+\to A_-$. The triple sequence gives
+$0\to Q^{j-1}\to A^j(Y)\to K^j\to0$, whence
+$\tau_+(j)-\tau_-(j)=\sigma(K^j)+\sigma(K^{j+1})$.
+The change in $J$ is therefore
+$\sigma(K^{q+1})-\sigma(K^{q-3})$, as in \cite[(3.3)]{CDZ}.
+If $c/p$ is regular the scaled interval contains no critical length,
+so $B(Y^{C_p})=0$. Thus $K$ is torsion by \eqref{odd-loc},
+whereas $K_{\bar\varepsilon}$ embeds into a free module. Both
+displayed kernel degrees vanish.
+
+For the general bound use only the ordinary triple sequence. The
+trace in degree $j$ is unchanged if $B^j(Y)=B^{j+1}(Y)=0$.
+By Proposition~\ref{geom}, a label of index $I$ can therefore
+affect $J$ only for $I-1\le q\le I+2n+1$. Take the union over
+the labels at $c$.
+\end{proof}
+
+\begin{proposition}\label{odd-conclusion}
+In the one-generator case with $n\ge4$, the reciprocal sum diverges.
+\end{proposition}
+\begin{proof}
+We count in two ways the degrees in which the trace $J_a$ changes. The topology of the loop space forces many changes, and the lengths of the closed geodesics allow only few.
+
+Fix a regular positive lower cut $a_0$. By Lemma~\ref{odd-codim}
+choose regular $b\in[X,2X]$ with full codimension bounded
+independently of $X$ for fixed $p$. For $q\in\mathcal D$ above
+the support of $B_{a_0}$ by at least two and with $Cq+E_p<X$,
+the subspaces $V_b$ in degrees $q-1,q$ are isomorphic under
+restriction to the global groups, compatibly with reversal, by
+Lemma~\ref{odd-length}. The pairs are disjoint. Only a bounded
+number meet the support of $B_b/V_b$. Each remaining pair has
+$J_b(q)=J_\infty(q)\ne0=J_{a_0}(q)$. Hence the number of
+degrees of parity $\varepsilon$ with a change between the cuts
+is at least
+\[
+ \frac{X}{gC}-O_p(1).
+\]
+
+By Lemma~\ref{odd-cross}, in addition to the $o(X)$ exceptional
+labels we need count only positions $c$ with $c/p$ critical.
+There are at most $\sum_i\lfloor 2X/(p\ell_i)\rfloor\le 2XS/p$
+such positions. At most $H$ labels from the first $H$ images occur
+at any one position, and at most $2X S_H$ remaining labels occur
+in the entire range. It follows that
+\[
+ \frac{X}{gC}-O_p(1)
+ \le (2n+3)\bigl(o_p(X)+2X(HS/p+S_H)\bigr),
+\]
+where $o_p(X)/X\to0$ for fixed $p$. Choose $H$ first and then a
+sufficiently large admissible prime $p$ so that
+$2(2n+3)(HS/p+S_H)<1/(gC)$. Letting $X$ tend to infinity
+gives the contradiction. This choice of $H$ is independent of
+the head used to prove tightness.
+\end{proof}
+
+\section{Reflection and doubling on the three-sphere}\label{sec:sthree}
+
+Let $M=S^3$ and use $\mathbb F_2$ throughout this section. We show that
+$S<\infty$ is impossible. We use the reflection argument of
+\cite[Sections 4 and 6]{CROSS}, which follows the strategy of \cite[Sections 7--10]{OAI} for spheres; see \cite[Section 1.3]{CROSS}. The plan is as follows. The number $T_2(a)$ defined below counts the classes at level $a$ that do not come from the whole loop space.
+\begin{enumerate}[label=(\arabic*)]
+\item Doubling a loop gives $T_2(2a)\ge T_2(a)$. If equality holds, then a certain class $\theta$ of degree three acts injectively on the restrictions to $\Lambda_{2a}$ of the \emph{odd bottom classes}. These are classes of the whole loop space, one in each degree $8k+2$ (Sections~\ref{sec:classes} and~\ref{sec:first}).
+\item The function $T_2$ is tight (Lemma~\ref{lem:s3tight}). By Lemma~\ref{dilation} with $p=2$, equality therefore holds next to all events up to $2X$, except for some events that together carry only $o(X)$ labels.
+\item When an odd bottom class first appears, $\theta$ kills it. So equality fails at that event.
+\item Between two suitable levels in $[X,2X]$ odd bottom classes appear in at least $cX$ different degrees, and one label can serve only one of these degrees. This contradicts (2).
+\end{enumerate}
+The main work is the tightness in (2). For a finite list of primes, \cite{CROSS} bounds the sum of certain defects over all degrees. Here we first have to discard a small set of \emph{degrees} (Lemma~\ref{lem:s3sparse}). The discarded set is the same for all cuts in a given range.
+
+\subsection{Filtration and reflection classes}\label{sec:classes}
+
+In this section denote reversal by $\rho$ and write
+$G=O(2)$, $R=\langle\rho\rangle$ and
+$K=R\times\langle\tau\rangle$, where $\rho(t)=-t$ and
+$\tau(t)=t+1/2$ on the parameter circle. Reversibility gives the
+$G$-action on every $\Lambda_a$. Write
+\[
+ B_a^j=H_R^j(\Lambda_a,M),\qquad B_a=\bigoplus_j B_a^j,\qquad
+ Q_a^j=\operatorname{coker}(B_\infty^j\longrightarrow B_a^j),
+ \qquad T_2(a)=\sum_j\dim Q_a^j ,
+\]
+using Borel cohomology. We call the quotient classes transient.
+Let $w,U$ be the two Stiefel--Whitney classes of the standard plane
+representation of $G$, and $v$ the character of $K$ with
+$v(\tau)=1$, $v(\rho)=0$. Thus $U|_K=v(v+w)$. Let $\theta$ be the pullback
+of the generator of $H^3(M)$ by evaluation at zero, as an
+$R$-equivariant class.
+
+We use two facts.
+\begin{enumerate}[label=(\roman*)]
+\item There are constants $D,C_{\rm sp},\chi>0$ such that the kernel of
+$H_j(\Lambda_a,M)\to H_j(\Lambda,M)$ dies by $a+D$. The map is onto for
+$a>\chi j+C_{\rm sp}$ and zero for $a<\chi j-C_{\rm sp}$.
+We call the last two facts, onto above and zero below, resonance.
+The target ranks are uniformly bounded. This is
+\cite[Proposition 3.3]{Goel} for the square root of the reversible
+Finsler energy. For Riemannian metrics on spheres the statement about the kernel is \cite[Theorem 6.1]{OAI}. Indeed $H_*(\Omega S^3)=\mathbb F_2[u]$, $|u|=2$.
+With $y=u^2$, the bases $y^k,uy^k$, the cap identity and the required
+Goresky--Hingston powers are precisely the sphere case of
+\cite[(2.8)--(2.10), Proposition 2.11]{CROSS}.
+The comparison of filtrations in \cite{Goel} does not assume that there are only finitely many primes. The filling bound in a fixed degree that is
+used there, \cite[Proposition 2.3]{Goel}, also follows from
+Lemma~\ref{app:degree}.
+\item By \cite[Proposition 4.1]{CROSS}, $B_\infty$ has one copy of
+$\mathbb F_2[w,\theta]/(w^3,\theta^2)$ starting in each degree $4r-2$, $r\ge1$.
+In particular each degree has rank at most two. Write
+\[
+ B_\infty=W\oplus \theta W\oplus W_0 ,
+\]
+where $W$ is spanned by the bottom generators for odd $r$
+and their first two $w$-multiples, and $W_0$ comprises the even blocks.
+The classes in $W$ lift to $G$-equivariant classes killed by $U^3$,
+and those in $W_0$ also have $G$-equivariant lifts.
+This calculation uses the unfiltered loop space with its
+reparametrization action.
+\end{enumerate}
+
+\subsection{Local degrees and localization}
+
+We use the local pairs in Appendix~\ref{app:geom}. A crossing pair
+means the two sublevels just above and just below one critical value.
+Reflection exchanges the two oriented neighborhoods for each label.
+Thus the $R$-equivariant group of a label equals the ordinary local
+group of one circle, supported in $[I,I+6]$ for $I=I_{i,m}$.
+The class $\theta$ kills the crossing group. Indeed on each label
+it vanishes on the
+union of the two small tubular neighborhoods in the polygon model,
+whose $R$-Borel space is equivalent to one circle. Excision respects
+this ambient product. In particular $B_a$ has finite total dimension
+at each regular cut, by starting below the first event.
+
+If $2a$ is regular, so is $a$, and doubling identifies $\Lambda_a$ with
+$\Lambda_{2a}^\tau$ as an $R$-space. Restricting to this fixed set gives
+\begin{equation}\label{eq:s3restriction}
+ A^q=H_K^q(\Lambda_{2a},M)\longrightarrow
+ \bigoplus_{l\le q}v^{q-l}B_a^l .
+\end{equation}
+This is an isomorphism for all sufficiently large $q$ depending on
+the cut. We need a uniform threshold relative to the index for the
+corresponding \emph{local} map.
+We use the polygons of Appendix~\ref{app:geom} with an order divisible by four.
+Embed $M$ smoothly in Euclidean space and project the tuple of
+embedded vertices onto the $(-1)$-eigenspace of $\tau$ in the
+ambient product. This gives a nowhere vanishing equivariant section
+off the fixed locus. The representation splits into characters
+$v$ and $v+w$. Adding zero components to equalize the multiplicities
+at $m$ makes its top Stiefel--Whitney class $U^m$, so $U^m$ vanishes
+on this complement and on its invariant open subsets. Cover the
+open polygon sublevel by the complement and an invariant tubular
+neighborhood of the fixed locus. Mayer--Vietoris after inverting
+$U$ gives localization. It passes to relative pairs and individual
+labels by naturality and the local splitting.
+
+On a label the $K$-equivariant group is the
+$\langle\tau\rangle$-equivariant group of one oriented pair, so $w$
+vanishes on it. Thus $w$ is nilpotent on each finite cut by the
+crossing sequences, also on the fixed side by doubling.
+Inverting $U$ is therefore equivalent to inverting $v$.
+The Gysin sequence for $v$ in \cite[(4.5)]{CROSS} makes multiplication
+by $v$ an isomorphism in high degrees on both sides of
+\eqref{eq:s3restriction}, proving the assertion at a fixed cut.
+
+For a single label this same sequence shows that the source vanishes
+below $I$, has rank in each degree bounded by the total ordinary rank
+of one orientation, and stabilizes under $v$ above $I+6$.
+The fixed side is zero for odd $m$. For even $m$ its coefficient
+degrees lie in $[I_{i,m/2},I_{i,m/2}+6]$, with
+$I_{i,m/2}\le I$ by restriction to the fixed tangent space and
+$|2I_{i,m/2}-I|\le3$ by Proposition~\ref{geom}.
+In each degree above $I+6$ both modules are already stable under $v$,
+so localization changes neither and the local restriction itself is
+an isomorphism. The nilpotence exponent and the
+ranks may vary with the label.
+
+\subsection{A defect bound outside a sparse set of degrees}
+
+For \eqref{eq:s3restriction} drop the powers of $v$ in the output,
+giving $\epsilon_q:A^q\to B_a$. Multiplication by $v$ preserves this
+output, and multiplication by $w$ multiplies it by $w$. Write $P_j$
+for projection to degrees $\le j$ in $B_a$. Set
+\[
+ E=P_jB_a,\qquad e_q=\dim P_j\epsilon_q(A^q) .
+\]
+We use the potential of \cite[(6.14)]{CROSS}, in the equivalent form
+\[
+ \Phi_j(a)=(\dim E-e_{2j})+(\dim E-e_{2j-1})
+                    +\dim\ker(P_j\epsilon_{2j}),\qquad j\ge1 .
+\]
+
+The first two terms measure how much of $B_a$ in degrees at most $j$ is missed by the restriction \eqref{eq:s3restriction}, in the degrees $2j$ and $2j-1$. The last term measures how much the restriction forgets.
+
+\begin{lemma}\label{lem:s3sparse}
+For every $\eta>0$ and $X\ge1$ there is a set $Z_X$ of at most
+$\eta X$ positive integers such that, simultaneously for all regular
+$2a\le4X$,
+\[
+                 \sum_{j\ge1,\ j\notin Z_X}\Phi_j(a)\le C_\eta X .
+\]
+\end{lemma}
+
+\begin{proof}
+Call $j$ near an event if $|2j-I|\le 21$ for some label of the
+event, and far otherwise. At a far event the potential cannot
+increase as $2a$ crosses it. We verify the rank argument of
+\cite[Proposition 6.8]{CROSS} to specify its uniformity.
+Let $C^q$ be the $K$-equivariant crossing group and $C_f$ the sum of
+the $R$-equivariant crossing groups in all degrees at the half cut,
+taken as zero if there is no crossing there. The index estimates
+above give
+\[
+ C_f^j=C_f^{j+1}=0,\qquad
+ C^q\xrightarrow{\ \sim\ } P_j C_f\quad(q=2j-1,2j,2j+1)
+\]
+by normalized restriction. Indeed a label with $I<2j-21$ is in the
+stable range and all its fixed degrees are below $j$.
+For $I>2j+21$ the source is zero and all fixed degrees exceed $j+1$.
+
+Write $c=\dim P_jC_f$. Let $r$ be the rank of the connecting map
+$\partial:B_a\to C_f$ on $E$, and $r_q$ its rank on
+$P_j\epsilon_q(A^q)$, $q=2j-1,2j$. Write $\Delta$ for the change from
+before to after the crossing. The two triple sequences give
+\[
+ \Delta\dim E=c-2r,\qquad
+ \Delta e_q=c-r-r_q,\qquad
+ \Delta\dim A^{2j}=c-r_{2j-1}-r_{2j} .
+\]
+In fact the lower sequence truncates at $j$ since $C_f^{j+1}=0$.
+On $\epsilon_q(A^q)$ the connecting map sees only the projection
+to $E$, since its output lies in $P_j C_f$ by naturality and it
+raises degree by one. Injectivity of the local restriction in degree
+$q+1$ therefore makes the upper connecting rank $r_q$. The projected
+image after the crossing restricts onto the kernel of $\partial$
+in the old projected image, with kernel of dimension $c-r$ by
+surjectivity of the local restriction in degree $q$. This proves
+the three formulas and gives $\Delta\Phi_j=r_{2j}-r\le0$.
+
+For events that carry only labels of the first $H$ images, for a fixed $H$, the dimensions
+of $C_f$ and of each $C^q$ are bounded in terms of $H$.
+At a near degree the same two sequences bound the absolute changes
+of $\dim E$, $\dim A^{2j}$ and $e_q$ by a constant depending on $H$.
+For $e_q$ the kernel of restriction of projected images is bounded
+by $\dim C_f$, and the cokernel by $\dim C^{q+1}$.
+There are at most $22H$ near degrees for each such event.
+We use this below with $H=H_2$.
+
+We now choose the degrees to discard. Let $H_1<H_2$ be integers. We discard a degree $j$ in two cases.
+\begin{enumerate}[label=(\arabic*)]
+\item It satisfies $|2j-I|\le21$ for a label of length at most $4X$ of an image after $H_1$.
+\item It satisfies $|2j-I|\le21$ for a label of one of the first $H_1$ images, and the event of this label is at most $4X$ and also carries a label of an image after $H_2$.
+\end{enumerate}
+For each label at most $22$ degrees satisfy this inequality. By \eqref{tail} the first case concerns at most $4XS_{H_1}$ labels. In the second case there are at most $4XS_{H_2}$ events, and each carries at most $H_1$ such labels. So the set $Z_X$ of discarded degrees has at most
+\[ 88X(S_{H_1}+H_1S_{H_2}) \]
+elements. We choose first $H_1$ and then $H_2$ so that this is at most $\eta X$. The choice depends only on $\eta$.
+
+Let $j$ be a retained degree. If an event up to $4X$ carries a label of an image after $H_2$, then $j$ is far from it, and $\Phi_j$ does not increase there. This holds even if an early prime has exactly the same critical length. All other events carry only labels of the first $H_2$ images. At each of them $\Phi_j$ increases for at most $22H_2$ degrees $j$, by at most a constant that depends on $H_2$. There are at most $4XS$ such events, and all potentials start at zero. This proves the lemma.
+\end{proof}
+
+\subsection{Tightness of the total transient dimension}
+
+\begin{lemma}\label{lem:s3tight}
+For normalized Lebesgue measure on $[X,2X]$, the integers $T_2(a)$
+are tight as $X\to\infty$.
+\end{lemma}
+
+\begin{proof}
+\emph{The strip and the slopes.} Fix a probability tolerance. By Lemma~\ref{strip} choose $H$ so that,
+apart from a set of smaller probability for large $X$, the strip
+$[a,a+D+1]$ has labels only among the first $H$ primes.
+Work at these cuts with $a$ and $2a$ regular.
+List in increasing order the distinct slopes
+\[
+ 0,\quad \alpha=1/\chi,\quad
+ \beta_i=\lim_{m\to\infty} I_{i,m}/(m\ell_i)\quad(1\le i\le H),
+ \quad \sigma_* ,
+\]
+where $\sigma_*$ strictly exceeds $\alpha$ and all $\beta_i$,
+including those of the tail, by Proposition~\ref{geom}.
+Take $\delta>0$ the minimum separation of distinct slopes in this
+finite list. For each listed $\sigma$ put a band of fixed radius $b$
+around $\sigma a$. Call the intervals of integers between successive
+bands gaps.
+
+\emph{The gaps.} Here is the gap comparison of \cite[Lemma 6.9]{CROSS} at these cuts.
+Choose regular $\widehat a\in(a+D,a+D+1)$. The kernel of ordinary
+homology from $\Lambda_a$ to $\Lambda$, relative to $M$, is the kernel
+from $\Lambda_a$ to $\Lambda_{\widehat a}$. In degree $j$ its dimension is
+bounded by $\dim H_{j+1}(\Lambda_{\widehat a},\Lambda_a)$. The strip contains a
+bounded number of labels from a fixed finite family and the global
+ranks are bounded. Thus $\dim H^j(\Lambda_a,M)$ has a bound depending on
+$H$ in \emph{all} degrees. Moreover that kernel
+vanishes outside fixed bands about the $\beta_i a$, since for each
+label of the strip
+\[
+                 |I_{i,m}-\beta_i a|\le 3+\beta_i(D+1).
+\]
+By resonance and duality, outside these bands and the band around $\alpha a$,
+ordinary cohomology restriction is an isomorphism below $\alpha a$,
+and the ordinary cohomology of the cut relative to $M$ is zero above
+$\alpha a$. Enlarge $b$ so that the corresponding assertion holds
+within six degrees of each gap. Above $\sigma_* a+b$ even $B_a^j$
+vanishes, by summing local support bounds over all earlier crossings.
+
+In a gap below $\alpha a$, the ordinary groups of $(\Lambda,\Lambda_a)$
+vanish in the required neighboring degrees by the triple sequence.
+Thus multiplication by $w$ is an isomorphism there on
+$H_R^*(\Lambda,\Lambda_a)$ by \cite[(4.4)]{CROSS}. In degrees $j,j+1$
+for $j$ in this gap all these classes are divisible by $w^3$, so
+map to zero in $B_\infty$. Consequently $B_\infty^j\to B_a^j$
+is injective and $Q_a^j$ identifies with $H_R^{j+1}(\Lambda,\Lambda_a)$.
+In a gap above $\alpha a$, multiplication by $w$ is an isomorphism
+on $B_a$ in the neighboring degrees. Since $w^3 B_\infty=0$,
+the restriction has zero image there and $Q_a^j=B_a^j$.
+In either case $w:Q_a^j\to Q_a^{j+1}$ is an isomorphism for
+consecutive degrees in one gap.
+
+\emph{No transient class in a gap.} The idea is a count. A transient class in a gap of length $\omega$ can be multiplied by powers of $w$. This gives about $\omega$ independent classes, and they force a kernel of dimension at least a fixed multiple of $\omega$ in at least a fixed multiple of $\omega$ of the numbers $\Phi_j$. The sum of these numbers is then of order $\omega^2$, hence of order $X^2$. But Lemma~\ref{lem:s3sparse} allows only $C_\eta X$.
+
+We describe a degree $\sigma a+x\omega$ in the gap by its position $x$. The following positions occur, up to rounding by one degree.
+\begin{center}
+\begin{tabular}{ll}
+the classes $y_l=w^{l-l_0}y_{l_0}$ & $0.10$ to $0.90$\\
+their span $Y$ & $0.15$ to $0.20$\\
+the first cutoff $k$ & $0.30$ to $0.35$\\
+the shifted span $w^sY$, with $s=\lfloor0.50\omega\rfloor$ & $0.65$ to $0.70$\\
+the second cutoff $k'$ & $0.61$ to $0.64$\\
+the error terms $w^sg_i$ & above $0.80$
+\end{tabular}
+\end{center}
+
+We now carry this out, following the two degree intervals of
+\cite[Lemma 6.10]{CROSS}. In Lemma~\ref{lem:s3sparse} take
+$0<\eta<\delta/200$, \emph{after} fixing $H$. If a transient
+survives in a gap between slopes $\sigma<\sigma'$, put
+$\omega=(\sigma'-\sigma)a\ge\delta X$.
+For all large $X$ a single nonzero quotient class propagated by $w$
+has representatives $y_l=w^{l-l_0}y_{l_0}$ from
+$l_0=\lceil \sigma a+0.10\omega\rceil$ to $\lfloor \sigma a+0.90\omega\rfloor$.
+Let $Y$ be their span in the degrees in
+$[\sigma a+0.15\omega,\sigma a+0.20\omega]$. For $s=\lfloor0.50\omega\rfloor$,
+multiplication by $w^s$ is injective on $Y$.
+
+At least $0.04\omega$ integers $k$ in
+$[\sigma a+0.30\omega,\sigma a+0.35\omega]$ lie outside $Z_X$.
+One of them has $\Phi_k(a)\le C_\eta X/(0.04\omega)$.
+Since $Y\subset P_k B_a$, there are at least $0.04\omega$
+independent $z_i\in Y$ for large $X$ with
+\[
+                \epsilon_{2k}(u_i)=z_i+g_i,\qquad P_k g_i=0 .
+\]
+For each integer $k'$ in $[\sigma a+0.61\omega,\sigma a+0.64\omega]$ the classes
+$v^{2k'-2k-s}w^s u_i$ lie in $\ker(P_{k'}\epsilon_{2k'})$ and are
+independent. Indeed the exponent is nonnegative, the normalized
+outputs are $w^s z_i+w^s g_i$, and the first terms are independent
+in degrees between $\sigma a+0.65\omega-1$ and $\sigma a+0.70\omega$. The second
+terms have degrees above $k+s$. The second cutoff $k'$ lies below the shifted span and below these error terms, so $P_{k'}$ kills both. At least $0.02\omega$ such $k'$
+are retained. Their potentials sum to at least $0.0008\omega^2$,
+contradicting Lemma~\ref{lem:s3sparse}. Omitted degrees affect
+neither propagation by $w$ nor multiplication by $v$.
+
+\emph{The bands.} Only the bands remain. Across each band use the reflection Gysin
+inequality
+\[
+ \dim B_a^j\le\dim B_a^{j-1}+\dim H^j(\Lambda_a,M).
+\]
+Start at degree $-1$ for the first band and at the previous gap
+for every other band, where $B_a^{j-1}$ has rank at most two.
+For the fixed $H$ the bands have bounded width and are eventually
+disjoint. Thus $T_2(a)$ is bounded on the selected cuts, as required.
+\end{proof}
+
+\subsection{End of the proof for the three-sphere}\label{sec:first}
+
+We verify the following doubling conclusion of
+\cite[Lemma 6.12 and Proposition 6.13]{CROSS} under our hypotheses.
+\begin{equation}\label{eq:s3doubling}
+ T_2(2a)\ge T_2(a),\qquad
+ T_2(2a)=T_2(a)\ \Longrightarrow\
+ \theta\text{ acts injectively on }\operatorname{im}(W\to B_{2a}).
+\end{equation}
+Only the two finite cuts enter this comparison. We give the
+dimension count for clarity.
+
+Let $\mathcal H=H_G^*(\Lambda_{2a},M)$, a graded module over
+$\mathbb F_2[U]$. By the Gysin sequence \cite[(4.2)]{CROSS},
+$\mathcal H/U\mathcal H$ embeds in $B_{2a}$. Lifting a homogeneous
+basis gives generators by induction on degree. Thus the torsion
+$\mathcal T$ is finite dimensional and killed by a power of $U$
+(a polynomial with nonzero constant term acts injectively).
+Let $t=\dim(\mathcal T/U\mathcal T)$ and let $f$ be the free rank.
+The same sequence gives
+\[
+ \dim B_{2a}=\dim(\mathcal H/U\mathcal H)+\dim\ker U=f+2t .
+\]
+In two consecutive sufficiently high degrees the total dimension of
+$\mathcal H$ is $f$. Applying the natural short exact sequence
+of \cite[(4.3)]{CROSS},
+\[
+ 0\longrightarrow H_G^q(Y,Z)\longrightarrow H_K^q(Y,Z)
+   \longrightarrow H_G^{q-1}(Y,Z)\longrightarrow0 ,
+\]
+to $(\Lambda_{2a},M)$ and using \eqref{eq:s3restriction} gives $f=\dim B_a$.
+
+Put $V_x=\operatorname{im}(B_\infty\to B_x)$,
+$O=\operatorname{im}(W\to B_{2a})$, $d=\dim O$ and
+$e=\dim(V_{2a}/(O+\theta O))$. Choose homogeneous lifts to global
+$G$-cohomology of representatives from $W$ and $W_0$ for bases
+of $O$ and this quotient respectively. Together their restrictions
+are independent modulo $U\mathcal H$. The first $d$ are torsion,
+so $t\ge d$. At least $e-(t-d)$ of the other lifts remain independent
+modulo $U$ in the free quotient, since
+$\mathcal T\cap U\mathcal H=U\mathcal T$. These lifts can be
+multiplied by powers of $U$ to reach two consecutive high degrees
+$q-1,q$ while remaining independent in the free quotient, by
+cancelling the smallest power in a relation and reducing modulo $U$.
+
+Restriction in these degrees to the half-shift fixed set is
+injective on $\mathcal H$, by restriction to $K$ and
+\eqref{eq:s3restriction}. This fixed set is $G$-invariant since
+$\tau$ is central. The global $G$-images on the fixed set in
+degrees $q-1,q$ have total dimension at most the global $K$-image
+there in degree $q$. Indeed the short exact sequence above is
+natural for restriction from $\Lambda^\tau$ to $\Lambda_{2a}^\tau$,
+so the degree $q$ image embeds and the degree $q-1$ image is
+covered by the last map. This $K$-image has dimension $\dim V_a$
+by coefficientwise restriction under doubling, taking $q$ above
+the top degree of $B_a$. Thus $\dim V_a\ge e-(t-d)$, and
+\[
+ T_2(2a)-T_2(a)=2t-\dim(O+\theta O)-e+\dim V_a
+        \ge (t-d)+2d-\dim(O+\theta O)\ge0 .
+\]
+Equality forces $\dim \theta O=d$, proving \eqref{eq:s3doubling}.
+
+\begin{proposition}\label{prop:sthree}
+The sum of the reciprocal lengths diverges for every smooth strongly convex reversible Finsler metric on $S^3$.
+\end{proposition}
+\begin{proof}
+Suppose that the sum converges. For each regular $x$, its half is regular. Apply
+Lemma~\ref{dilation} to $T_2$ with $p=2$, using Lemma~\ref{lem:s3tight}.
+Among labels up to $2X$, only $o(X)$ lie at events whose right
+regular interval has $T_2(x)>T_2(x/2)$.
+
+Choose regular $x_1\in[X,5X/4]$ and $x_2\in[7X/4,2X]$ obeying
+the strip condition in the proof of Lemma~\ref{lem:s3tight} for
+the same fixed $H$, using a tolerance below $1/4$. In
+$(\alpha x_1+b,\alpha x_2-b)$ omit the bands of both cuts.
+There remain at least $cX$ distinct degrees $8k+2$, $k\ge0$,
+for some $c>0$. 
+Let $j=8k+2$ be one of these degrees. By the gap comparison the odd bottom generator of $W$ in degree $j$ restricts to zero at $x_1$ and not to zero at $x_2$. So there is a first event between $x_1$ and $x_2$ after which its restriction is not zero. By exactness this restriction comes from the crossing group, and $\theta$ kills it. Let $2a$ be a cut in the regular interval after this event. Then $\theta$ is not injective on $\operatorname{im}(W\to B_{2a})$, and \eqref{eq:s3doubling} gives $T_2(2a)>T_2(a)$. So this event is not good. It carries a label whose support $[I,I+6]$ contains $j$. An interval of this form contains at most one integer congruent to $2$ modulo $8$, so different degrees $j$ need different labels. We obtain at least $cX$ labels at events up to $2X$ that are not good. This contradicts Lemma~\ref{dilation}.
+\end{proof}
+
+\section{Descent and low dimensions}\label{sec:descent}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For a finite covering of degree $r$ equipped with the lifted metric, the projection of a prime upstairs is a traversal of a prime downstairs, possibly repeated. Fix an oriented unit tangent vector on the latter orbit. Every prime image over it has a parametrization through one of the $r$ lifted vectors, using reversal if necessary. Uniqueness bounds the number of such images by $r$, and their lengths are at least the downstairs prime length. Consequently convergence downstairs implies convergence upstairs.
+
+For finite fundamental group we pass to the compact simply connected universal cover. In dimension at least four, Section~\ref{multi} rules out convergence if the rational cohomology requires at least two generators. Otherwise Poincar\'e duality gives the truncated polynomial presentation of Section~\ref{odd}, and that section rules out convergence as well. In dimension three the universal cover is diffeomorphic to $S^3$ by the three-dimensional Poincar\'e theorem, so Section~\ref{sec:sthree} applies. In dimension two the cover is $S^2$, where \cite[Theorem 1.1]{Albach} gives $\liminf_{L\to\infty}\log P(L)/\log L\ge2$. This bound implies divergence. It does not matter whether the two orientations are counted separately, since this changes the count by at most a factor of two.
+
+For infinite fundamental group in dimension three, \cite[Theorem 2]{RT} gives $P(L)\ge cL/\log L$ for all sufficiently large $L$ with some $c>0$. Again it does not matter whether the two orientations are counted separately, and the integral in the introduction diverges.
+
+The case of surfaces with infinite fundamental group is classical (compare \cite[Proposition 7]{RT}), and we include the short argument. Such a surface has a finite orientable cover of genus at least one. We choose based loops in this cover that represent two vectors of a basis of its integral first homology. For each positive integer $m$ we concatenate the first loop with $m$ copies of the second one. The resulting homology classes are primitive, and they are distinct even up to sign. The free homotopy class of each of these concatenated loops contains a shortest loop, by constant speed parametrization, compactness and uniform convergence, which preserves the class by short interpolation. It is a closed geodesic, since otherwise we could shorten it by replacing a short arc. It is not an iterate because its homology class is primitive, and its length is at most $A+Bm$ with fixed positive $A$ and $B$. Hence the sum diverges on the cover, and therefore also on the surface itself.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{main} replaces the statement that there are infinitely many closed geodesics by a statement about their number. Our proof is by contradiction and starts from the convergence of a sum, so it gives neither a bound for $P(L)$ at every length nor a rate. The following problems ask for what is missing.
+
+\begin{conjecture}\label{conj:prime}
+Let $N$ and the metric be as in Theorem~\ref{main}. Then
+\[
+ \liminf_{L\to\infty}\frac{P(L)\log L}{L}>0 .
+\]
+\end{conjecture}
+
+This is known in dimension two, and for infinite fundamental group in dimension three \cite{Albach,RT}. On every closed three-manifold it holds for a $C^4$-generic Riemannian metric \cite[Theorem 3]{RT}. Hingston \cite{Hingston84} proved it for simply connected manifolds of the rational homotopy type of a compact rank-one symmetric space, if all closed geodesics are hyperbolic. The open case is an arbitrary metric on a manifold with finite fundamental group in dimension at least three. A metric on the three-sphere for which $P(L)\log L/L$ tends to zero along a sequence of lengths would disprove the conjecture without contradicting Theorem~\ref{main}.
+
+\begin{question}\label{q:rate}
+Is there an explicit function $g$ with $g(L)\to\infty$ such that, for every metric as in Theorem~\ref{main},
+\[
+ \sum_{\ell(\gamma)\le L}\frac1{\ell(\gamma)}\ge g(L)
+\]
+for all sufficiently large $L$?
+\end{question}
+
+For prime numbers the corresponding sum is $\log\log L$ up to a bounded error, by a theorem of Mertens. If Conjecture~\ref{conj:prime} is true, then every function $g$ that grows more slowly than $\log\log L$ has the required property. In our proof the levels with $T(a)=T(a/p)$ are found by a limit argument (Lemma~\ref{dilation}), and this step would have to be made effective.
+
+\begin{question}\label{q:quadratic}
+Is
+\[
+ \liminf_{L\to\infty}\frac{\log P(L)}{\log L}\ge2
+\]
+for every reversible Finsler metric on the sphere $S^n$ with $n\ge3$?
+\end{question}
+
+On the two-sphere the answer is yes \cite{Albach}. The proof uses annulus maps and contact homology in dimension three, and we know of no analogue in higher dimension. Theorem~\ref{main} gives only that the upper limit of this quotient is at least one.
+
+\begin{conjecture}\label{conj:linear}
+Let $M$ be a closed simply connected manifold whose rational cohomology ring needs at least two generators. Then
+\[
+ \liminf_{L\to\infty}\frac{P(L)}{L}>0
+\]
+for every smooth Riemannian metric on $M$.
+\end{conjecture}
+
+This is true if all closed geodesics are nondegenerate, by an argument that goes back to Gromov \cite{Gromov}; see also \cite{BZ}. By Lemmas~\ref{many} and~\ref{gromov}, the loops of length at most a constant times $X$ carry homology of total rank at least $c^2X^2$ in the degrees between $X$ and $2X$. A nondegenerate closed geodesic contributes rank at most four, two for each direction. There are at most $P(L)L/\ell_1$ iterates of length at most $L$, where $\ell_1$ is the shortest length. If we compare the two numbers for $L$ equal to a constant times $X$, we obtain $P(L)\ge c'L$. A degenerate geodesic can contribute a large rank, and there the argument stops. If the Betti numbers of the loop space grow exponentially, Gromov asks whether the number of closed geodesics grows exponentially as well \cite[Question 3.1.2]{BM}.
+
+\begin{question}\label{q:infinite}
+Let $N$ be a closed manifold of dimension at least four with infinite fundamental group. Does the sum of the reciprocal lengths diverge for every Riemannian metric on $N$?
+\end{question}
+
+If $\pi_1(N)$ has enough primitive conjugacy classes, one can minimize length in each of them, as we do for surfaces in Section~\ref{sec:descent}. This works whenever a finite cover has first Betti number at least two \cite[Proposition 7]{RT}. In general it is not even known that $N$ has infinitely many closed geodesics; see \cite[Section 1.1]{Wang} and the introduction of \cite{RT}. The universal cover is not compact in this case, so our argument does not apply.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\appendix
+\section{Geometry at a finite cut}\label{app:geom}
+
+In this appendix we prove a fact about images that was used in Section~\ref{common}, and then Proposition~\ref{geom}. For Riemannian metrics the bound for the local ranks of the iterates of one geodesic is due to Gromoll and Meyer \cite{GM}, and for Finsler metrics to Matthias \cite{Matthias} and Rademacher \cite{RademacherH}. We include the argument because we need it over every field and together with the symmetries of the loop space. Reversibility is used only for images and where the reversal of loops occurs.
+
+\subsection*{Images and parametrizations}
+Let two unit speed closed geodesics have the same image. We cover the image by finitely many compact embedded arcs of the first parametrization. Their inverse images under the second one are finitely many closed sets that cover an interval, so one of them contains an interval. There both curves run through the same embedded arc with unit speed. By reversibility and uniqueness for the geodesic equation they agree up to phase and direction.
+
+The two oriented circles of a closed geodesic are different. Otherwise the geodesic would equal its own reverse up to a phase, and its velocity would vanish at a parameter that is fixed by the reflection.
+
+\begin{proof}[Proof of Proposition~\ref{geom}]
+\emph{Polygons.} Fix a bound $b$ larger than the cuts in use. Let $\rho$ be a uniform radius for short minimizing segments, and let $N_0$ be an even multiple of $k$ with $b/\sqrt{N_0}<\rho$. If a loop has energy less than $b^2$, then each of its subarcs of duration $1/N_0$ has length at most $b/\sqrt{N_0}$. In each subarc we replace the concentric subinterval of relative size $s$ by its minimizing segment of constant speed, and we increase $s$ from zero to one. This deformation preserves the sublevels, fixes polygons and commutes with the rotation by $1/k$ and with reversal. It is continuous in $H^1$. At $s=0$ this follows from the small energy on the replaced intervals, uniformly for an $H^1$-convergent sequence. For positive $s$ it follows from the continuity of short segments in $H^1$, which by the speed bound also holds at coincident endpoints.
+
+On polygons with vertices $x_1,\dots,x_{N_0}$ the energy is
+\[
+ f(x)=N_0\sum_jd_F(x_j,x_{j+1})^2,
+\]
+where the indices are cyclic and $d_F(x_j,x_{j+1})<\rho$ for all $j$. The closed sublevels of $f$ up to $b^2$ are compact. The squared distance is $C^1$, with zero differential on the diagonal, and it is smooth off the diagonal. At a critical point the first variation shows that the incoming and the outgoing Legendre momenta agree at every vertex, and by strict convexity the velocities agree as well. The critical points of positive energy are therefore the closed geodesics, and they lie in the open set where $f$ is smooth. We call this set the smooth stratum. Sufficiently small sublevels contract to the constant loops. Proofs are in \cite[Lemmas 4.1--4.3 and Proposition 4.4]{Goel}. The contraction there uses the centre of mass of all vertices, so it is compatible with all the finite groups above.
+
+\emph{Proof of {\rm(a)} and {\rm(b)}.} Only finitely many critical circles lie below $b$. By averaging and patching we obtain an invariant vector field along which $f$ decreases strictly off the critical set. We can take it smooth, equal to an invariant negative gradient near the positive critical circles and zero along the constants, as in \cite[Lemmas 4.3 and 4.7]{Goel}. On a compact band without critical points its flow identifies an open sublevel with a slightly lower closed one, and the latter is a compact $C^1$ manifold with boundary. This proves (a) and (b).
+
+\emph{Proof of {\rm(c)}.} Let $c$ be an event, and choose regular energy levels $b_-<c^2<b_+$ close to $c^2$. Let $\phi$ be the time-one map of the flow, and put
+\[
+ P=\{f\le b_+,\ f\circ\phi\ge b_-\},\qquad P^-=\{x\in P:f(\phi x)=b_-\}.
+\]
+By compactness and strict descent, this pair lies in small disjoint tubes about the critical circles of length $c$, and the tubes can be taken as small as we like. The pair computes the crossing. Indeed, the flow retracts the part with $f\circ\phi\le b_-$ to the lower sublevel up to homotopy, and we can excise it.
+
+We take the tubes, together with the trajectories of duration one that start in the pairs, inside the smooth stratum. There we choose $b_-$ by Sard's theorem for the function $f\circ\phi$ on the upper face, also on the finitely many fixed submanifolds. For sufficiently close levels all intersections of the two faces lie in this part. The pairs then have invariant collars, and the same excision holds in Borel cohomology and on the fixed loci, as in \cite[Lemma 3.6]{OAI}, \cite[Lemma 2.1]{CDZ} and \cite[\S6]{CROSS}. Rotation preserves each orientation, and reversal exchanges the two. Classes of the whole loop space restrict to every tube, so products respect the splitting. On the fixed set of the rotation the restricted flow still decreases $f$ strictly off its critical points. This proves (c).
+
+\emph{Proof of {\rm(e)}.} On the smooth stratum the Hessian of $f$ is the second variation on piecewise Jacobi fields. On fields that vanish at all vertices the second variation is positive, because the segments are short. The kernel of the Hessian consists of the periodic Jacobi fields. Such a field is determined by at most $2n$ initial data, and the direction of the circle is one of these fields. Hence $1\le\nu_{i,m}\le2n$.
+
+For the index we argue as in \cite[Lemma 4.5]{Goel}, for one prime at a time. We cut an $(m+r)$-fold orbit into an $m$-fold and an $r$-fold one, and we consider variations with equal values at the cut and at the initial point. On them the second variation is the same as on pairs of periodic variations that agree there. On each side this condition costs at most $n$ dimensions. Thus
+\[
+ |I_{i,m+r}-I_{i,m}-I_{i,r}|\le n .
+\]
+The sequence $I_{i,m}+n$ is subadditive in $m$, so the limit $\Delta_i=\lim_mI_{i,m}/m$ exists. If we compare $I_{i,qm}$ with $qI_{i,m}$ and let $q$ tend to infinity, we obtain $|I_{i,m}-m\Delta_i|\le n$. The case $r=m$ is the estimate for $I_{i,2m}$. If we repeat a field twice, we see that $I_{i,2m}\ge I_{i,m}$. Finally we divide the $m$-fold orbit into at most $1+2m\ell_i/\rho$ short arcs. Variations that vanish at the division points do not contribute to the index, so
+\[
+ I_{i,m}\le n\Bigl(1+\frac{2m\ell_i}{\rho}\Bigr),\qquad \Delta_i\le\frac{2n\ell_i}{\rho}.
+\]
+This proves (e).
+
+\emph{Proof of {\rm(d)}: degrees.} For the ordinary local groups of one oriented circle we perturb $f$ to a smooth Morse function. The perturbation is small and supported inside the tube, and it changes neither the two bounding levels nor the strict descent outside a smaller tube. At every new critical point the index lies between $I$ and $I+\nu$, by continuity, because the circle is compact and index and nullity are constant along it. For small perturbations the time-one pairs stay in disjoint tubes. By continuation inside the tube, the local Morse complex computes the original pair. This proves the first statement in (d).
+
+\emph{Proof of {\rm(d)}: all iterates of one prime.} It remains to bound the local ranks of all iterates of a fixed prime $\gamma$. Let $D_\gamma$ be the least common multiple of the orders of those eigenvalues of its Jacobi return map that are roots of unity, and put $s=\gcd(m,D_\gamma)$. The polynomials $z^m-1$ and $z^s-1$ have simple roots and select the same eigenspaces. The periodic Jacobi fields of $\gamma^m$ are therefore repetitions of those of $\gamma^s$.
+
+We take a subdivision for $\gamma^s$ and repeat it $m/s$ times. The repeated polygons form the fixed submanifold of the corresponding shift. On this submanifold the energy is $(m/s)^2$ times the energy of the shorter polygon. The derivative in the normal directions vanishes by symmetry, and the normal Hessian is nonsingular, since the kernel is tangent to the submanifold. By the Morse lemma with parameters the energy near $\gamma^m$ is, up to this factor, the energy near $\gamma^s$ plus a nondegenerate quadratic form on a vector bundle, as in \cite[Proposition 4.6]{Goel}. A finer subdivision adds only positive normal directions, because the second variation is positive on fields that vanish at the old vertices.
+
+For the ranks we use the two comparisons of index pairs in \cite[Appendix, pp.~26--27]{CDZ}. In the coordinates just described we lift a fixed descending flow on the base by a metric connection, expand the negative disks and contract the positive ones. The exit set consists of the part over the exit set of the base together with the negative sphere bundle. This pair computes the same local group as the small pair of the flow. In characteristic two the relative Thom isomorphism shows that its rank is the rank of the base pair. In any other characteristic we pass to the connected double cover of the base tube. The transfer shows that the homology of the original pair is a direct summand there. The tube retracts to a circle, so the negative bundle becomes orientable on the double cover, and the Thom isomorphism applies.
+
+The tube may shrink as $m$ grows. On the base, or on its double cover, we therefore compare the smaller index pair with one fixed reference pair for the same circle and the same flow. This comparison takes place in the original tube, where both pairs isolate the same circle by strict descent. The reference pairs are compact and have finite rank. Only finitely many divisors $s$ of $D_\gamma$ occur, so the ranks are bounded in $m$. This completes the proof of (d).
+\end{proof}
+
+\section{Gromov's linear length bound}\label{app:gromov}
+
+We prove Lemma~\ref{gromov}. The argument is Gromov's, and we give the details in order to make the use of the length cutoff explicit.
+
+\begin{proof}
+Use an auxiliary Riemannian metric with injectivity radius larger than $10r_0$ and a fixed finite triangulation of mesh less than $r_0$. The collection of all minimizing segments between vertices at distance at most $3r_0$ is a finite graph after subdivision, including the vertices. Two such short arcs meeting twice coincide between the intersections by uniqueness, and hence lie on the same geodesic along the common arc. Collinear overlaps can be subdivided at their endpoints. This graph is nullhomotopic in $M$. Choose a smooth map $f:M\to M$ homotopic to the identity and constant on it. Indeed a homotopy on the graph starting at the identity extends over $M$ by homotopy extension for the embedded finite graph (a closed neighborhood retract). One can make its endpoint constant on a neighborhood using a cutoff in a coordinate ball at the common value and then use relative smooth approximation.
+
+Represent a class by a finite cycle. Subdivide time into $N_0$ equal pieces so finely that each piece of each loop in the cycle has auxiliary length less than $r_0$. Replace the pieces by minimizing segments. The resulting cycle factors through the union of closed product cells in $M^{N_0}$ on which successive coordinates are at most $3r_0$ apart. Indeed each product cell meeting the evaluation image has this property by the mesh bound. In this subcomplex take a homologous cycle on the $j$-skeleton by cellular approximation in homology. Interpolate as before and compose with $f$, which preserves the class in the full loop space. At most $j$ vertices in any product cell of dimension at most $j$ are variable. All except at most $2j$ segments are therefore mapped to constants. Each remaining segment has bounded speed on its own unit interval by compactness and the bound on $df$.
+
+To obtain an energy bound, use the following continuous prescription. For the mapped arc on its own unit interval take its maximum $F$-speed $v_i$ and allocate duration
+$(v_i+1/N_0)/(1+\sum_k v_k)$. This is continuous in the vertices, and linear interpolation from the original positive durations gives an $H^1$ homotopy. The new speed is at most $1+\sum_k v_k\le 1+C'j$, proving the lemma.
+\end{proof}
+
+\section{Additive filling bounds for Finsler length}\label{app:filling}
+
+In this appendix we prove Lemma~\ref{odd-length}. For Riemannian metrics it is contained in a theorem of Chen, Deng and Zhang \cite[Theorem B]{CDZ}, and we follow their argument in \cite[\S\S6--8]{CDZ}. The construction of the cuts there goes back to \cite[Theorem 5.4 and Proposition 5.6]{OAI} and \cite[Lemmas 2.7, 2.12 and 2.16]{CROSS}. The argument does not assume that there are only finitely many closed geodesics. We write it out for Finsler length because a comparison with a Riemannian norm is not enough here: it would multiply the level $a$ by a constant, whereas the lemma allows only an additive loss.
+
+We keep the notation of Section~\ref{odd}. The prime $p$ is fixed and $k=\mathbb F_p$. Constants may depend on $p$ unless we say otherwise. Lemmas~\ref{app:time}, \ref{app:level} and~\ref{app:degree} hold over every field and for every closed simply connected $M$, and Section~\ref{sec:sthree} uses them for the three-sphere over $\mathbb F_2$. Let
+\[
+ \ell(\gamma)=\int_0^1F(\dot\gamma)\,dt
+\]
+be the Finsler length. By the Cauchy--Schwarz inequality it is at most the square root of the energy. A chain of paths lies \emph{below} $a$ if every path in its support has length less than $a$.
+
+\subsection*{The onto part}
+By Lemma~\ref{gromov} there is a constant $C$, independent of $p$, such that $H_j(\Lambda_{C(j+1)};k)\to H_j(\Lambda;k)$ is onto for every $j$. Evaluation at a point retracts $\Lambda$ onto the constant loops, so $H_j(\Lambda;k)\to H_j(\Lambda,M;k)$ is onto as well. Hence $i_{a,j}$ is onto for $a\ge Cj+C$. It remains to bound the kernel.
+
+\subsection*{Length and energy}
+Fix an auxiliary Riemannian norm $|\cdot|$ on $M$ and a constant $\Gamma\ge1$ with $F\le\Gamma|\cdot|$ and $|\cdot|\le\Gamma F$. We use the following properties of $\ell$.
+\begin{enumerate}[label=(\alph*)]
+\item It is additive under concatenation, invariant under orientation-preserving changes of parameter, and continuous on $H^1$ paths.
+\item If we add a path of $|\cdot|$-length at most $A$, then $\ell$ increases by at most $\Gamma A$.
+\item It does not increase if we restrict a path to a terminal segment, or if we replace a short arc by the minimizing chord with the same endpoints.
+\item There is $\epsilon_0>0$ such that the based loops with $\ell<\epsilon_0$ can be contracted in the based loop space. Such a loop stays in a coordinate ball about the base point, and we scale the coordinates.
+\end{enumerate}
+
+\begin{lemma}\label{app:time}
+Let $\eta>0$. For an $H^1$ path $\gamma$ put $v=F(\dot\gamma)$ and $\ell=\ell(\gamma)$, and let
+\[
+ \sigma_s(t)=(1-s)t+s\,\frac{\eta t+\int_0^t v(r)\,dr}{\eta+\ell},
+ \qquad 0\le s\le1 .
+\]
+The homotopy $\gamma\mapsto\gamma\circ\sigma_s^{-1}$ is continuous in $H^1$. It preserves length and endpoints and fixes the constant paths. The energy along it never exceeds the energy of $\gamma$, and at $s=1$ the speed is at most $\ell+\eta$.
+\end{lemma}
+\begin{proof}
+At $s=1$ the speed is $v(\eta+\ell)/(\eta+v)\le\eta+\ell$. The energy at time $s$ is
+\[
+ \int_0^1\frac{v^2}{\sigma_s'}\,dt ,
+\]
+which is a convex function of $s$. It is therefore enough to compare its values at $s=0$ and $s=1$. With $f(z)=z^2/(\eta+z)$, the first value minus the second is
+\[
+ \int_0^1(v-\ell)f(v)\,dt=\int_0^1(v-\ell)\bigl(f(v)-f(\ell)\bigr)\,dt\ge0 ,
+\]
+because $v-\ell$ has mean zero and $f$ is increasing.
+
+For continuity, let $\gamma_i\to\gamma$ in $H^1$ and let the homotopy parameters converge as well. By norm comparison and uniform continuity of $F$ on unit tangent vectors in charts, the speeds $v_i$ converge to $v$ in $L^2$. Hence the derivatives of the time changes converge in $L^2$. They are bounded below by $\eta/(\eta+\ell(\gamma_i))$, so the inverse time changes and the new paths converge uniformly. The integrands $v_i^2/\sigma_{s_i}'$ converge in measure and are uniformly integrable, so the energies converge. Uniform convergence together with convergence of the energies implies strong $H^1$ convergence by \cite[Lemma 2.1 and Corollary 2.2]{Goel}.
+\end{proof}
+
+\subsection*{Based loops: a fixed level and a fixed degree}
+Fix a base point $o$. Let $\mathcal P$ be the space of $H^1$ paths that end at $o$, let $\pi_0:\mathcal P\to M$ be the initial point, and let $\Omega=\pi_0^{-1}(o)$ be the based loop space.
+
+\begin{lemma}\label{app:level}
+Let $L_0>0$. The image of $H_*(\{\ell<L_0\}\cap\Omega;k)$ in $H_*(\Omega;k)$ is finite-dimensional. For each degree $b$ there is a number $L_1$ such that every $b$-cycle below $L_0$ that bounds in $\Omega$ bounds a chain below $L_1$.
+\end{lemma}
+\begin{proof}
+We first apply Lemma~\ref{app:time} with $\eta=1$, so that all speeds are at most $L_0+1$. Let $\rho$ be the radius for short chords from the proof of Proposition~\ref{geom}, and choose $N_0$ with $(L_0+1)/N_0<\rho/2$. The chord deformation used there, on $N_0$ equal subintervals and with fixed base point, does not increase length. It ends in polygons whose edges have length at most $\rho/2$. These polygons form a compact subset of an open finite-dimensional polygon space, so they lie in a finite subcomplex $K$ of a locally finite triangulation. This proves the first assertion.
+
+Choose cycles $e_1,\dots,e_q$ in $K$ that represent a basis of the kernel of $H_b(K;k)\to H_b(\Omega;k)$, and choose a filling of each $e_i$ in $\Omega$. The prisms of the two deformations show that a given cycle below $L_0$ is homologous to a cycle in $K$. If the given cycle bounds in $\Omega$, then this cycle has the form $\sum_i\alpha_ie_i+\partial w$ with $w$ in $K$. The lengths on $K$, on the prisms and on the chosen fillings are bounded.
+\end{proof}
+
+The next lemma bounds the loss of length in each fixed degree. For Riemannian metrics such estimates are due to Block, Manin and Weinberger \cite[Theorems 4.1(ii) and 5.1(ii)]{BMW}; compare \cite[Lemma 7.1]{CDZ}.
+
+\begin{lemma}\label{app:degree}
+For each $b\ge0$ there is a constant $\beta_b$ such that, for every $a>0$, a $b$-cycle in $\Omega$ below $a$ that bounds in $\Omega$ bounds a chain below $a+\beta_b$.
+\end{lemma}
+\begin{proof}
+We cover $M$ by finitely many small strongly convex balls $U_i$ of the auxiliary metric, one of them centred at $o$. For a nonempty intersection $U_I$ put $\mathcal P_I=\pi_0^{-1}(U_I)$. If we attach a fixed path from $o$ to a point of $U_I$, followed by the short geodesic to the initial point, we obtain a map $\mathcal P_I\to\Omega$. It is a homotopy equivalence, and the inverse attaches the reverse of the fixed path. All these maps and homotopies retain the original path and add pieces of bounded length. The added $F$-length is therefore bounded, uniformly over the finitely many intersections.
+
+For $U_i$ we take its centre as the chosen point and call the map $f_i$. For the ball centred at $o$ we use the constant path. On $\mathcal P_{\{i,j\}}$ the maps $f_i$ and $f_j$ are homotopic with a bounded increase of length. To see this, we slide both attached paths to a common point of $U_i\cap U_j$. The two resulting fixed paths from $o$ to this point are homotopic with fixed endpoints, because $M$ is simply connected, and we can take a polygonal homotopy.
+
+In this proof a chain is called \emph{bounded} if its level is bounded independently of $a$ and of the given cycle. In each degree the homology of $\mathcal P_I\simeq\Omega$ is finite-dimensional by Serre's theorem, since $M$ is closed and simply connected. Hence every class has a bounded representative.
+
+We argue by induction on $b$ and assume the assertion in all smaller degrees. In these degrees it then holds for each $\mathcal P_I$ as well, with larger constants. Let $Z$ be the given cycle, and regard it as a chain over the ball centred at $o$. The paths below $a$ in $\mathcal P$ can be contracted by restriction to terminal segments. We consider the \v Cech double complex of the cover at level $a$, with differential $\partial+\delta$. By subdivision, its total homology is the homology of the paths in $\mathcal P$ below $a$. The cycle $Z$ is therefore a boundary in this complex. (For $b=0$ we use that $Z$ has augmentation zero.) Thus there are chains $A_l$ of degree $b+1-l$ below $a$ with
+\[
+ \partial A_0+\delta A_1=Z,\qquad
+ \partial A_l+\delta A_{l+1}=0\quad(l\ge1),
+\]
+where $A_l$ is a sum of chains in the $\mathcal P_I$ with $|I|=l+1$.
+
+We make $A_{b+1},\dots,A_2$ bounded, in this order. Suppose that $A_{l+1}$ is bounded. By induction, the cycle $\partial A_l=-\delta A_{l+1}$ has a bounded filling $C_l$, where $C_l=0$ if $A_l$ has degree zero. We choose a bounded cycle $B_l$ in the class of $A_l-C_l$. Its degree $b+1-l$ is less than $b$, so by induction $A_l-C_l-B_l$ bounds a chain $W_l$ below $a+O_b(1)$. If we subtract $(\partial+\delta)W_l$ from the total chain, then $A_l$ becomes the bounded chain $C_l+B_l$, and only $A_{l-1}$ changes in addition.
+
+The chain $A_1$ has degree $b$, so the inductive hypothesis applies only to its boundary. Let $C_1'$ be a bounded filling of $\partial A_1=-\delta A_2$, with $C_1'=0$ for $b=0$, and put $Z_1=A_1-C_1'$. This is a cycle. With $f=\sum_if_i$ on the chains over single balls we have
+\[
+ fZ=\partial(fA_0)+f\delta Z_1+f\delta C_1' .
+\]
+The homotopies between $f_i$ and $f_j$ show that $f\delta Z_1$ bounds below $a+O_b(1)$. Since $fZ$ differs from $Z$ only by a constant piece of each path, $Z$ is homologous below $a+O_b(1)$ to the bounded cycle $f\delta C_1'$. This cycle bounds in $\Omega$, and by Lemma~\ref{app:level} it has a bounded filling.
+\end{proof}
+
+\subsection*{Cutting a loop}
+We next remove the dependence on the degree. By \cite[Lemma 4.1]{CDZ} there is a class $y$ of degree
+\[
+ \lambda=\begin{cases}n-1,&h=1,\\ n+d-2,&h>1,\end{cases}
+\]
+such that $H_*(\Omega;k)=k[y]$ for $h=1$ (the free associative algebra on one generator, also when $\lambda$ is odd) and $H_*(\Omega;k)=\bigwedge(v_0)\otimes k[y]$ with $|v_0|=d-1$ for $h>1$. Every group $H_j(\Omega;k)$ has dimension at most one. For a nonzero class $\xi$ let $c(\xi)$ be the infimum of the levels at which it has a representative. Put $c_0=0$, $c_r=c(y^r)$, and for $r\ge2$
+\[
+ z_r=\begin{cases}y^{r-1},&h=1,\\ v_0y^{r-1},&h>1,\end{cases}
+ \qquad t_r=c(z_r),\qquad |z_r|=r\lambda+1-n>0 .
+\]
+Short loops can be contracted, so $t_r>0$. For $h=1$ we have $t_r=c_{r-1}$. For $h>1$ the cap product with the class dual to $v_0$ maps $v_0y^{r-1}$ to $y^{r-1}$ and does not enlarge supports. Hence $c_{r-1}\le t_r$ in both cases. Concatenation gives $c_r\le c_1+c_{r-1}$, and therefore
+\begin{equation}\label{app:levels}
+ c_r-t_r\le c_1\qquad(r\ge2).
+\end{equation}
+
+We now describe two operations that cut a loop into two loops, test one of them with a cocycle, and keep the other one. Fix $0<t<t_r$. No nonzero class of degree $|z_r|$ has a representative below $t$. By duality and the cohomology sequence of a pair, the class dual to $z_r$ is represented by a cocycle $\Theta$ that vanishes on all chains below $t$.
+
+Let $\varphi$ be a diffeomorphism of $M$ isotopic and close to the identity with $\varphi(o)\ne o$, and let $\Upsilon$ be a cocycle that represents the Thom class of its graph and is supported near the graph. We choose the support so small that it avoids $(o,o)$, and that points $z,w$ with $(z,w)$ near it are joined by a short auxiliary geodesic $[z,w]$ whose Finsler length is at most $\delta$ in both directions. We choose $\varphi$, $\Upsilon$ and $\delta$ once, for all $r$ and $t$. For $\gamma\in\Omega$ and $z=\gamma(s)$ consider the two loops
+\[
+ \gamma_{\rm in}=\gamma|_{[0,s]}\cdot[z,o],\qquad
+ \gamma_{\rm out}=[o,z]\cdot\gamma|_{[s,1]} .
+\]
+Given a chain in $\Omega$, we take its product with the parameter interval of $s$. The cut $C_L$ caps this product with $\Upsilon(z,o)$, then with $\Theta(\gamma_{\rm in})$, and keeps $\gamma_{\rm out}$. The cut $C_R$ caps it with $\Upsilon(o,z)$, then with $\Theta(\gamma_{\rm out})$, and keeps $\gamma_{\rm in}$. Both cuts lower the degree by
+\[
+ n+|z_r|-1=r\lambda ,
+\]
+and they commute with $\partial$ up to sign. Put $\kappa=2\delta+2$, and write $*$ for the product of chains given by concatenation.
+
+\begin{lemma}\label{app:cut}
+Let $r\ge2$ and $0<t<t_r$. On any prescribed finite family of chains the two cuts can be carried out so that the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item They take a chain below $a$ to a chain below $a-t+\kappa$, and to zero if this number is not positive.
+\item If $Z$ and $Y$ are cycles of degrees $j\ge r\lambda$ and $r\lambda$ below $a$ and $a'$, then
+\[
+ C_RY*Z\quad\text{and}\quad Y*C_LZ
+\]
+are homologous up to sign below $a+a'-t+\kappa$.
+\item If $Y$ represents $y^r$, then the augmentation of the zero-chain $C_RY$ is not zero in $k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For Riemannian length these are \cite[Lemmas 6.1 and 6.2]{CDZ}. The chain identities in their proof do not involve the metric. The homology in (ii) comes from a square with parameters $(s,s')$, in which one cuts $Z$ at $s$ and $Y$ at $s'$ and joins the pieces crosswise by short arcs. Two sides of the square vanish by degeneracy, since $j$ and $r\lambda$ exceed $|z_r|$. The other two sides are the two terms in (ii). Part (iii) is \cite[(6.6)]{CDZ}: the augmentation pairs $\Upsilon$ and $\Theta$ with a generator of the one-dimensional group $H_{r\lambda+1}(\mathcal P,\Omega;k)$. No factor $r$ appears, so the statement also holds when $p$ divides $r$.
+
+The metric enters only through the levels, and we check these for $\ell$. Let $a_*=a$ for a single cut and $a_*=a+a'$ for the square. At each parameter the two loops together use every part of the given loops once, and they contain two short arcs in addition. Their lengths therefore sum to less than $a_*+2\delta$. We subdivide so finely that the length of the tested loop varies by less than one on each simplex. If the cap with $\Theta$ is not zero, then the tested loop has length at least $t$ somewhere on its face, and hence more than $t-1$ on the whole simplex. The loop that we keep then has length less than
+\[
+ a_*+2\delta-t+1<a_*-t+\kappa .
+\]
+On the boundary of the square we also change the times given to the pieces, but this affects only constant pieces and leaves both lengths unchanged.
+\end{proof}
+
+\subsection*{Based loops: a bound in all degrees}
+\begin{lemma}\label{app:based}
+There are constants $D,E\ge0$ and $\chi>0$ such that $\mathcal Y=\Omega$ has the following two properties.
+\begin{enumerate}[label=(P\arabic*)]
+\item A cycle in $\mathcal Y$ below $a$ that bounds in $\mathcal Y$ bounds a chain below $a+D$.
+\item In each degree $j$, the map from the homology of $\mathcal Y\cap\{\ell<a\}$ to $H_j(\mathcal Y;k)$ is zero for $a<\chi j-E$ and onto for $a>\chi j+E$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We begin with (P1). Let $Z$ be a $j$-cycle below $a$ that bounds in $\Omega$. If $j<2\lambda$, we use Lemma~\ref{app:degree}. Otherwise we write $j=r\lambda+b$ with $r\ge2$ and $0\le b<\lambda$. Choose $0<\epsilon<\min(t_r,1/2)$, put $t=t_r-\epsilon$, and let $Y_r$ represent $y^r$ below $c_r+\epsilon$. We include in the family of Lemma~\ref{app:cut} some chain with boundary $Z$. It shows that $C_LZ$ bounds in $\Omega$.
+
+The cycle $C_LZ$ has degree $b$ and lies below $a-t_r+\epsilon+\kappa$. By Lemma~\ref{app:degree} it bounds with an increase of at most $\beta_b$. We multiply by $Y_r$ and use \eqref{app:levels}. Thus $Y_r*C_LZ$ bounds below
+\[
+ (c_r+\epsilon)+(a-t_r+\epsilon+\kappa+\beta_b)\le a+c_1+1+\kappa+\beta_b .
+\]
+By Lemma~\ref{app:cut}(ii) the same is true for $C_RY_r*Z$. The zero-chain $C_RY_r$ lies below $c_1+1+\kappa$, and its augmentation $u_0$ is not zero. Since $\Omega$ is connected, Lemma~\ref{app:degree} in degree zero shows that $C_RY_r$ is homologous to $u_0$ times the constant loop below $c_1+1+\kappa+\beta_0$. We multiply this homology by $Z$, remove the constant piece of each loop, and divide by $u_0$. It follows that $Z$ bounds below $a+D$ with
+\[
+ D=c_1+1+\kappa+\max_{0\le b<2\lambda}\beta_b ,
+\]
+and this number does not depend on $j$.
+
+For (P2) let $r\ge2$ and $s\ge1$, and let $Z$ and $Y$ represent $y^{r+s}$ and $y^r$. By Lemma~\ref{app:cut}, $y^r[C_LZ]$ is a nonzero multiple of $y^{r+s}$, so $[C_LZ]$ is a nonzero multiple of $y^s$. If we let the level of $Z$ tend to $c_{r+s}$ and $t$ tend to $t_r$, we obtain $c_s\le c_{r+s}-t_r+\kappa$. With \eqref{app:levels} this gives
+\[
+ c_r+c_s-c_1-\kappa\le c_{r+s}\le c_r+c_s .
+\]
+Put $\mu=\inf_{r\ge1}c_r/r=\lim_{r\to\infty}c_r/r$. By induction $c_{mr}\ge mc_r-(m-1)(c_1+\kappa)$ for $m\ge1$. We divide by $m$ and let $m$ tend to infinity. This yields
+\[
+ r\mu\le c_r\le r\mu+c_1+\kappa\qquad(r\ge1),
+\]
+where the case $r=1$ is clear. If $\mu$ were zero, all powers $y^r$ would have representatives below one fixed level, which contradicts Lemma~\ref{app:level}. Hence $\mu>0$, and we put $\chi=\mu/\lambda$.
+
+For $h>1$ the remaining classes satisfy $c_r\le c(v_0y^r)\le c_r+c(v_0)$, by the cap product and by concatenation. Every group $H_j(\Omega;k)$ has dimension at most one, so (P2) holds with
+\[
+ E=c_1+\kappa+c(v_0)+\chi(d-1),
+\]
+where the last two terms are omitted for $h=1$.
+\end{proof}
+
+\subsection*{Free loops and the end of the proof}
+\begin{lemma}\label{app:union}
+Let $\mathcal Y_1$ and $\mathcal Y_2$ be open sets of loops such that $\mathcal Y_1$, $\mathcal Y_2$ and $\mathcal Y_1\cap \mathcal Y_2$ have the properties {\rm(P1)} and {\rm(P2)} with the same $\chi$. Then $\mathcal Y_1\cup \mathcal Y_2$ has them as well, with this $\chi$.
+\end{lemma}
+\begin{proof}
+Let $D_\cup,E_\cup$ be constants that serve for both $\mathcal Y_1$ and $\mathcal Y_2$, and let $D_\cap,E_\cap$ be constants for the intersection. In degree $j=0$ we omit the connecting terms below. If the intersection is empty, the assertion is clear.
+
+For (P1), consider a $j$-cycle below $a$ that bounds in $\mathcal Y_1\cup \mathcal Y_2$. After subdivision it is a sum $x_1+x_2$ with $x_i$ in $\mathcal Y_i$. The cycle $\partial x_1$ bounds in $\mathcal Y_1\cap \mathcal Y_2$, because it represents the image of the zero class under the connecting map. We fill it there by a chain $w$ below $a+D_\cap$. By exactness, the classes of $x_1-w$ and $-(x_2+w)$ are the images of one class $\zeta\in H_j(\mathcal Y_1\cap \mathcal Y_2;k)$. If one of these images is not zero, then (P2) for $\mathcal Y_1$ or $\mathcal Y_2$ gives
+\[
+ \chi j\le a+D_\cap+E_\cup .
+\]
+By (P2) for the intersection, $\zeta$ then has a representative $x$ below $a+D_\cap+E_\cup+E_\cap+1$. If both images are zero, we take $x=0$. The cycles $x_1-w-x$ and $x_2+w+x$ bound in $\mathcal Y_1$ and $\mathcal Y_2$, and by (P1) this costs at most $D_\cup$ more. The sum of the two fillings is a filling of the given cycle.
+
+For the onto part of (P2), let $\xi\in H_j(\mathcal Y_1\cup \mathcal Y_2;k)$. We represent its image under the connecting map by a cycle below $\chi(j-1)+E_\cap+1$. This cycle bounds in $\mathcal Y_1$ and in $\mathcal Y_2$, with an increase of at most $D_\cup$. The two fillings together form a cycle whose class differs from $\xi$ by classes that come from $\mathcal Y_1$ and $\mathcal Y_2$, and those have representatives below $\chi j+E_\cup+1$.
+
+For the vanishing part, let a $j$-cycle lie below $a<\chi j-E'$, where
+\[
+ E'>\max(E_\cap+\chi,\;E_\cup+D_\cap).
+\]
+We split it as before. The cycle $\partial x_1$ lies below $\chi(j-1)-E_\cap$, so it bounds in the intersection, and we can choose the filling $w$ below $a+D_\cap$. The cycles $x_1-w$ and $x_2+w$ then lie below $\chi j-E_\cup$, and their classes are zero.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{odd-length}]
+We have already proved the onto part. Let ${\rm ev}_0:\Lambda\to M$ be the evaluation at $0$, and let $V$ be a nonempty intersection of the balls in the proof of Lemma~\ref{app:degree}. If we conjugate a loop by a path from $o$ to its initial point, chosen as in that proof, we obtain a homotopy equivalence between ${\rm ev}_0^{-1}(V)$ and $\Omega$. The maps and homotopies increase length by a bounded amount. By Lemma~\ref{app:based}, each set ${\rm ev}_0^{-1}(V)$ has the properties (P1) and (P2), all with the same $\chi$. We add the sets ${\rm ev}_0^{-1}(U_i)$ one after the other. The last set meets the union of the earlier ones in a union of fewer sets of the same kind, so Lemma~\ref{app:union} and induction give both properties for $\Lambda$. Let $D$ be the resulting constant in (P1).
+
+We pass to relative classes. Let $\iota:M\to\Lambda$ be the inclusion of the constant loops. The chain map $\Pi=1-\iota_*({\rm ev}_0)_*$ is a projection with kernel $\iota_*C_*(M)$. It preserves every level and identifies its image with the relative chain complex. A class in the kernel of $i_{a,j}$ is therefore represented by an absolute cycle $Z$ in $\Lambda_a$ that bounds in $\Lambda$.
+
+Since length is at most the square root of energy, $Z$ lies below $a$, and it bounds a chain $W$ below $a+D$. We apply Lemma~\ref{app:time} with $\eta=1$ to $W$. The new paths have speed less than $a+D+1$, so they lie in $\Lambda_{a+D+1}$. On the boundary, the homotopy of Lemma~\ref{app:time} stays in $\Lambda_a$, because it does not raise the energy. Together these chains show that $Z$ bounds in $\Lambda_{a+D+1}$. Hence its relative class vanishes there, and the lemma holds with $D_p=D+1$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Albach} B. Albach, \emph{Quadratic growth of geodesics on the two-sphere}, \href{https://arxiv.org/abs/2508.00147v3}{arXiv:2508.00147v3} (2026).
+\bibitem{BZ} W. Ballmann and W. Ziller, \emph{On the number of closed geodesics on a compact Riemannian manifold}, Duke Math. J. \textbf{49} (1982), 629--632.
+\bibitem{Bangert} V. Bangert, \emph{On the existence of closed geodesics on two-spheres}, Internat. J. Math. \textbf{4} (1993), 1--10.
+\bibitem{BH} V. Bangert and N. Hingston, \emph{Closed geodesics on manifolds with infinite abelian fundamental group}, J. Differential Geom. \textbf{19} (1984), 277--282.
+\bibitem{BMW} J. Block, F. Manin and S. Weinberger, \emph{Persistent homology of function spaces}, \href{https://doi.org/10.1007/s00039-026-00752-2}{Geom. Funct. Anal.} \textbf{36} (2026), 1295--1336. The numbering of \href{https://arxiv.org/abs/2505.16907v2}{arXiv:2505.16907v2} is quoted.
+\bibitem{BM} K. Burns and V. S. Matveev, \emph{Open problems and questions about geodesics}, \href{https://doi.org/10.1017/etds.2019.73}{Ergodic Theory Dynam. Systems} \textbf{41} (2021), 641--684. The numbering of \href{https://arxiv.org/abs/1308.5417v3}{arXiv:1308.5417v3} is quoted.
+\bibitem{CROSS} Z. Chen, S. Deng and H. Zhang, \emph{Infinitely many closed geodesics on compact rank-one symmetric spaces}, \href{https://arxiv.org/abs/2610.21054v2}{arXiv:2610.21054v2} (2026).
+\bibitem{CDZ} Z. Chen, S. Deng and H. Zhang, \emph{Infinitely many closed geodesics on manifolds with finite fundamental group}, \href{https://arxiv.org/abs/2612.19995v1}{arXiv:2612.19995v1} (2026).
+\bibitem{DMMS} G. De Philippis, M. Marini, M. Mazzucchelli and S. Suhr, \emph{Closed geodesics on reversible Finsler 2-spheres}, \href{https://doi.org/10.1007/s11784-022-00962-9}{J. Fixed Point Theory Appl.} \textbf{24} (2022), Paper No. 19.
+\bibitem{Franks} J. Franks, \emph{Geodesics on $S^2$ and periodic points of annulus homeomorphisms}, Invent. Math. \textbf{108} (1992), 403--418.
+\bibitem{Goel} D. Goel, \emph{Reversible Finsler metrics guarantee infinitely many closed geodesics on projective spaces and exotic spheres}, \href{https://hexagonmath.org/2612.01952}{Hexagon 2612.01952} (v1, 2026; \href{https://doi.org/10.5281/zenodo.25177381}{doi:10.5281/zenodo.25177381}).
+\bibitem{GM} D. Gromoll and W. Meyer, \emph{Periodic geodesics on compact Riemannian manifolds}, \href{https://doi.org/10.4310/jdg/1214429070}{J. Differential Geom.} \textbf{3} (1969), 493--510.
+\bibitem{Gromov} M. Gromov, \emph{Homotopical effects of dilatation}, \href{https://doi.org/10.4310/jdg/1214434601}{J. Differential Geom.} \textbf{13} (1978), 303--310.
+\bibitem{HV} S. Halperin and M. Vigu\'e-Poirrier, \href{https://msp.org/pjm/1991/147-2/pjm-v147-n2-p09-p.pdf}{\emph{The homology of a free loop space}}, Pacific J. Math. \textbf{147} (1991), 311--324.
+\bibitem{Hingston84} N. Hingston, \emph{Equivariant Morse theory and closed geodesics}, J. Differential Geom. \textbf{19} (1984), 85--116.
+\bibitem{HingstonS2} N. Hingston, \emph{On the growth of the number of closed geodesics on the two-sphere}, Internat. Math. Res. Notices \textbf{1993}, no. 9, 253--262.
+\bibitem{Katok} A. B. Katok, \emph{Ergodic perturbations of degenerate integrable Hamiltonian systems}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{37} (1973), 539--576.
+\bibitem{Kit} K. Kitamura, \emph{Infinitely many closed geodesic images on reversible Finsler spheres} (2026), \url{https://github.com/KitaKen1/reversible-finsler-spheres}
+\bibitem{Long} Y. Long, \emph{Multiplicity and stability of closed geodesics on Finsler 2-spheres}, J. Eur. Math. Soc. \textbf{8} (2006), 341--353.
+\bibitem{Matthias} H.-H. Matthias, \emph{Zwei Verallgemeinerungen eines Satzes von Gromoll und Meyer}, Bonner Math. Schriften \textbf{126} (1980).
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Infinitely-many-closed-geodesic-images-on-every-Riemannian-sphere-September-24-2026}{\emph{Infinitely many closed geodesic images on every Riemannian sphere}} (2026).
+\bibitem{RademacherH} H.-B. Rademacher, \emph{Morse-Theorie und geschlossene Geod\"atische}, Bonner Math. Schriften \textbf{229} (1992).
+\bibitem{RT} H.-B. Rademacher and I. A. Taimanov, \emph{Closed geodesics on connected sums and 3-manifolds}, \href{https://doi.org/10.4310/jdg/1649953350}{J. Differential Geom.} \textbf{120} (2022), 557--573. The numbering of \href{https://arxiv.org/abs/1809.04588v1}{arXiv:1809.04588v1} is quoted.
+\bibitem{VPS} M. Vigu\'e-Poirrier and D. Sullivan, \href{https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0034.pdf}{\emph{The homology theory of the closed geodesic problem}}, J. Differential Geom. \textbf{11} (1976), 633--644.
+\bibitem{Wang} Y. Wang, \emph{A solution to the closed geodesic problem for simply connected manifolds}, \href{https://arxiv.org/abs/2612.26942v1}{arXiv:2612.26942v1} (2026).
+\bibitem{Yau} S.-T. Yau, \emph{Problem section}, in Seminar on Differential Geometry, Ann. of Math. Stud. \textbf{102}, Princeton Univ. Press, 1982, 669--706.
+\bibitem{Ziller} W. Ziller, \emph{Geometry of the Katok examples}, Ergodic Theory Dynam. Systems \textbf{3} (1983), 135--157.
+\end{thebibliography}
+\end{document}
