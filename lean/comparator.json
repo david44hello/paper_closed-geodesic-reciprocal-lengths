@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RecipLen.theorem_1_1",
+    "RecipLen.theorem_1_1_riemannian",
+    "RecipLen.equation_1",
+    "RecipLen.abstract_count",
+    "RecipLen.infinitely_many",
+    "RecipLen.many_betti_numbers"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

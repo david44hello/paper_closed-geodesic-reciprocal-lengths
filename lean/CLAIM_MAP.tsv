@@ -1,0 +1,7 @@
+paper_ref	lean_declaration	status	inputs
+Theorem 1.1	RecipLen.theorem_1_1	PROVED GIVEN	All eleven lists of named inputs, see WHAT_TO_READ.md, section 3
+Theorem 1.1 (Riemannian metrics)	RecipLen.theorem_1_1_riemannian	PROVED GIVEN	All eleven lists of named inputs, see WHAT_TO_READ.md, section 3
+Equation (1)	RecipLen.equation_1	PROVED GIVEN	All eleven lists of named inputs, see WHAT_TO_READ.md, section 3
+Abstract, counting sentence	RecipLen.abstract_count	PROVED GIVEN	All eleven lists of named inputs, see WHAT_TO_READ.md, section 3
+Abstract, infinitely many	RecipLen.infinitely_many	PROVED GIVEN	All eleven lists of named inputs, see WHAT_TO_READ.md, section 3
+Lemma 3.1	RecipLen.many_betti_numbers	PROVED GIVEN	RationalCore and TopologyCore: minimal models, the free loop model, homology of manifolds
