@@ -2,7 +2,7 @@
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_closed-geodesic-reciprocal-lengths).
 
-**What is proved.** Let N be a closed connected smooth manifold of dimension at least 2. If its fundamental group is finite, or if the dimension is at most 3, then for every smooth strongly convex reversible Finsler metric on N the sum of 1/length over the geometrically distinct prime closed geodesics is infinite. The statement is about actual manifolds, metrics and geodesics. The Riemannian case, equation (1), the counting sentence of the abstract, the existence of infinitely many prime closed geodesics, and Lemma 3.1 are also proved.
+**What is proved, given the inputs of the next paragraph.** Let N be a closed connected smooth manifold of dimension at least 2. If its fundamental group is finite, or if the dimension is at most 3, then for every smooth strongly convex reversible Finsler metric on N the sum of 1/length over the geometrically distinct prime closed geodesics is infinite. The statement is about actual manifolds, metrics and geodesics. The Riemannian case, equation (1), the counting sentence of the abstract, the existence of infinitely many prime closed geodesics, and Lemma 3.1 are also proved.
 
 **What is assumed.** The proof uses named results of other authors, two results of an earlier paper of the same author, and textbook facts that Mathlib does not contain. They are explicit hypotheses of the theorems. [WHAT_TO_READ.md](WHAT_TO_READ.md) lists every one of them with its source and says where the Lean statement and the source differ. It also says which part of Proposition 2.1 is not formalized. No axiom is added: Lean reports only `propext`, `Classical.choice` and `Quot.sound`.
 
